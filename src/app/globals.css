@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Barlow Condensed", sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-burnt: #d94318;
+  --color-vermilion: #f05225;
+  --color-ember: #ff6235;
+  --color-burgundy: #260803;
+  --color-burgundy-deep: #170402;
+  --color-cream: #f5e8df;
+  --color-obsidian: #260803;
+  --color-charcoal: #1e0603;
+  --color-graphite: #310b05;
+  --color-silver: #f5e8df;
+  --color-electric: #ff6235;
+  --color-electric-bright: #ffffff;
+  --color-violet: #f05225;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #260803;
+    color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #260803;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(255, 98, 53, 0.45);
+    color: #ffffff;
+  }
+}
+
+/* Custom warm burnt-orange architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #170402;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff6235, #d94318);
+  border-radius: 9999px;
+}
+
+/* Subtle cinematic film grain & editorial grids */
+.bg-noise {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 120px 120px;
+}
+
+/* Luminous glass surface */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(38, 8, 3, 0.88) 0%,
+    rgba(23, 4, 2, 0.96) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Animated gradient sheen for subtle progress tracks */
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-shimmer-slide {
+  animation: shimmerSlide 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Editorial ticker marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marqueeScrollReverse 36s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 18s linear infinite;
+}
+
+@keyframes scanSweep {
+  0%,
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
