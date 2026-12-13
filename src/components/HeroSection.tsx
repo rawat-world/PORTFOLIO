@@ -5,8 +5,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Sparkles } from "lucide-react";
-import { PROJECTS } from "@/data/portfolio";
+import { ArrowUpRight } from "lucide-react";
+import { HERO_COPY, PROJECTS, SITE_CONFIG } from "@/data/portfolio";
+import { Hero3DCanvas } from "./Hero3DCanvas";
 import {
   ArchitecturalGridOverlay,
   MagneticWrapper,
@@ -214,7 +215,6 @@ export function HeroSection() {
     };
 
     videoEl?.addEventListener("seeked", onSeeked);
-
     ScrollTrigger.config({ ignoreMobileResize: true });
 
     const ctx = gsap.context(() => {
@@ -253,7 +253,7 @@ export function HeroSection() {
       if (bgWatermarkRef.current) {
         tl.to(
           bgWatermarkRef.current,
-          { yPercent: -10, scale: 1.05, letterSpacing: "0.04em", ease: "none", duration: 1 },
+          { yPercent: -10, scale: 1.04, letterSpacing: "0.04em", ease: "none", duration: 1 },
           0
         );
       }
@@ -267,7 +267,7 @@ export function HeroSection() {
       if (floatingProjectRef.current) {
         tl.to(
           floatingProjectRef.current,
-          { y: -26, ease: "none", duration: 1 },
+          { y: -24, ease: "none", duration: 1 },
           0
         );
       }
@@ -331,49 +331,75 @@ export function HeroSection() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex h-[100svh] min-h-[580px] w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#C93B14] via-[#DF4B20] to-[#9E2A0B] pt-18 pb-4 sm:min-h-[640px] sm:pt-24 sm:pb-8"
+      className="relative flex h-[100svh] min-h-[580px] w-full flex-col justify-between overflow-hidden bg-[#000000] pt-20 pb-4 sm:min-h-[640px] sm:pt-28 sm:pb-8"
     >
-      {/* 1. STUDIO BURNT-ORANGE DEPTH + ANIMATED OVERSIZED BACKGROUND RAWAT */}
+      {/* 1. LOOP AMBIENT HALFTONE + DUAL HUMAN/AI GLOW + BACKGROUND RAWAT */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
+        {/* Human Crimson Glow (Left) */}
         <div
-          className="absolute left-1/2 top-[44%] h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-75 blur-2xl sm:h-[600px] sm:w-[600px] sm:blur-[85px] lg:h-[760px] lg:w-[760px]"
+          className="absolute -left-24 top-[28%] h-[340px] w-[340px] rounded-full sm:h-[520px] sm:w-[520px]"
           style={{
             background:
-              "radial-gradient(circle, #FF6B3D 0%, #E84E24 45%, transparent 72%)",
+              "radial-gradient(circle, rgba(255,42,42,0.16) 0%, transparent 68%)",
+          }}
+        />
+        {/* Artificial Intelligence Crisp White Glow (Right) */}
+        <div
+          className="absolute -right-24 top-[24%] h-[320px] w-[320px] rounded-full sm:h-[480px] sm:w-[480px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 68%)",
           }}
         />
 
-        {/* Animated individual oversized background RAWAT letters */}
+        {/* Dual Red & White Halftone Dot Matrix Accent Zones */}
+        <div
+          className="halftone-dots-red absolute bottom-0 left-0 top-0 w-1/2 opacity-40"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 75% 55% at 15% 48%, black, transparent)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 75% 55% at 15% 48%, black, transparent)",
+          }}
+        />
+        <div
+          className="halftone-dots-white absolute bottom-0 right-0 top-0 w-1/2 opacity-35"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 75% 55% at 85% 48%, black, transparent)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 75% 55% at 85% 48%, black, transparent)",
+          }}
+        />
+
+        {/* Oversized Monospace Watermark Typography */}
         <div
           ref={bgWatermarkRef}
-          className="absolute inset-x-0 top-[13%] flex justify-center sm:top-[10%] md:top-[7%]"
+          className="absolute inset-x-0 top-[14%] flex justify-center sm:top-[11%] md:top-[8%]"
         >
-          <p className="flex font-display text-[clamp(4.4rem,22vw,22.5rem)] font-bold uppercase leading-[0.82] tracking-[-0.04em] text-white/[0.14] select-none">
+          <p className="flex font-mono text-[clamp(4.4rem,22vw,21rem)] font-bold uppercase leading-[0.82] tracking-[-0.06em] text-white/[0.045] select-none">
             {RAWAT_LETTERS.map((char, idx) => (
               <motion.span
                 key={idx}
-                initial={{ y: 24, opacity: 0 }}
+                initial={{ y: 20, opacity: 0 }}
                 animate={
                   prefersReducedMotion
                     ? { y: 0, opacity: 1 }
-                    : {
-                        y: [0, idx % 2 === 0 ? -8 : 8, 0],
-                        opacity: 1,
-                      }
+                    : { y: [0, idx % 2 === 0 ? -7 : 7, 0], opacity: 1 }
                 }
                 transition={
                   prefersReducedMotion
                     ? { duration: 0.5 }
                     : {
                         y: {
-                          duration: 5.5 + idx * 0.4,
+                          duration: 6 + idx * 0.4,
                           repeat: Infinity,
                           ease: "easeInOut",
                         },
-                        opacity: { duration: 0.7, delay: idx * 0.08 },
+                        opacity: { duration: 0.7, delay: idx * 0.07 },
                       }
                 }
                 className="inline-block"
@@ -385,7 +411,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* 2. CENTRAL SCROLL-CONTROLLED VIDEO (NO AUTOPLAY / NO LOOP) */}
+      {/* 2. SCROLL-CONTROLLED MONOCHROME VIDEO BACKGROUND (NO AUTOPLAY / NO LOOP) */}
       <div
         ref={videoWrapRef}
         className="pointer-events-none absolute inset-0 z-[1] flex items-end justify-center overflow-hidden will-change-transform"
@@ -393,11 +419,11 @@ export function HeroSection() {
         <div className="relative h-full w-full">
           <Image
             src="/media/rawat-hero-poster.jpg"
-            alt="RAWAT studio portrait background"
+            alt="RAWAT monochrome cinematic studio portrait"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[50%_10%] contrast-[1.06] saturate-[0.92]"
+            className="object-cover object-[50%_10%] grayscale contrast-[1.24] brightness-[0.68]"
           />
 
           {!posterFallbackOnly && (
@@ -412,63 +438,82 @@ export function HeroSection() {
               disablePictureInPicture
               onError={() => setVideoFailed(true)}
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover object-[50%_10%] contrast-[1.06] saturate-[0.92]"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_10%] grayscale contrast-[1.24] brightness-[0.68]"
             />
           )}
 
+          {/* Deep Black Vignette + Crimson Edge Rim */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 46% 68% at 50% 48%, rgba(201,59,20,0.12) 22%, rgba(201,59,20,0.72) 60%, rgba(168,44,11,0.96) 90%)",
+                "radial-gradient(ellipse 46% 66% at 50% 48%, rgba(0,0,0,0.08) 12%, rgba(0,0,0,0.78) 60%, rgba(0,0,0,0.97) 92%)",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(201,59,20,0.5) 0%, rgba(201,59,20,0.06) 24%, rgba(201,59,20,0.14) 64%, rgba(10,9,9,0.58) 100%)",
+                "linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.12) 26%, rgba(0,0,0,0.22) 64%, rgba(0,0,0,0.94) 100%)",
             }}
           />
-          <div className="bg-noise absolute inset-0 opacity-30" />
+          <div className="bg-noise absolute inset-0 opacity-35" />
         </div>
       </div>
 
-      {/* 3. FINE WHITE ARCHITECTURAL GRID + '+' INTERSECTION MARKERS */}
-      <ArchitecturalGridOverlay className="z-[2]" />
+      {/* 3. INTERACTIVE THREE.JS HALFTONE 3D OBJECT & ARCHITECTURAL GRID */}
+      <Hero3DCanvas />
+      <ArchitecturalGridOverlay className="z-[3] opacity-40" />
 
-      {/* 4. FOREGROUND EDITORIAL COMPOSITION */}
+      {/* 4. FOREGROUND LOOP ASYMMETRIC COMPOSITION */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 sm:px-6 lg:px-8">
         <div className="my-auto grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
-          <div className="relative min-h-[116px] sm:min-h-[145px] md:col-span-6 lg:col-span-4">
+          {/* Left Concept Column: Human Creativity */}
+          <div className="relative min-h-[132px] sm:min-h-[160px] md:col-span-6 lg:col-span-5">
             <div ref={introTextRef}>
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-3 sm:space-y-4"
+                className="space-y-3.5 sm:space-y-4"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/90 sm:tracking-[0.26em]">
-                  — INDEPENDENT CREATOR • DEVELOPER
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#FF2A2A]/35 bg-[#FF2A2A]/[0.08] px-3 py-1 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A] shadow-[0_0_8px_#FF2A2A]" />
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF2A2A]">
+                    ALL-ROUND DEVELOPER
+                  </span>
+                </div>
+
+                <p className="max-w-md font-sans text-xs font-medium uppercase leading-relaxed tracking-[0.06em] text-white/90 sm:text-sm">
+                  {SITE_CONFIG.tagline} HUMAN CRAFT{" "}
+                  <span className="serif-italic text-sm sm:text-base">meets</span>{" "}
+                  ARTIFICIAL INTELLIGENCE.
                 </p>
-                <p className="max-w-xs text-xs font-medium uppercase leading-relaxed tracking-[0.05em] text-white sm:text-sm sm:tracking-[0.06em]">
-                  I BUILD DIGITAL EXPERIENCES THAT ARE MEANINGFUL, MODERN AND
-                  IMPACTFUL.
-                </p>
+
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <MagneticWrapper strength={0.2}>
                     <button
                       type="button"
                       onClick={() => scrollTo("projects")}
-                      className="inline-flex min-h-[40px] items-center gap-2 border border-white bg-white px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0A0909] transition-all hover:bg-[#0A0909] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:tracking-[0.2em]"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-white px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-black transition-all duration-300 hover:bg-[#FF2A2A] hover:text-white hover:shadow-[0_0_24px_rgba(255,42,42,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A]"
                     >
-                      <span>EXPLORE MY WORK</span>
+                      <span>{HERO_COPY.primaryCta}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </button>
                   </MagneticWrapper>
 
+                  <MagneticWrapper strength={0.16}>
+                    <button
+                      type="button"
+                      onClick={() => scrollTo("contact")}
+                      className="hidden min-h-[42px] items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white/90 backdrop-blur-md transition-all duration-300 hover:border-[#FF2A2A] hover:text-[#FF2A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] sm:inline-flex"
+                    >
+                      <span>{HERO_COPY.secondaryCta}</span>
+                    </button>
+                  </MagneticWrapper>
+
                   {!posterFallbackOnly && (
-                    <span className="inline-flex items-center border border-white/25 bg-[#0A0909]/65 px-2.5 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-white/90 backdrop-blur-sm sm:hidden">
+                    <span className="inline-flex items-center rounded-full border border-white/15 bg-black/75 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/75 backdrop-blur-md sm:hidden">
                       SCROLL TO SCRUB VIDEO ↓
                     </span>
                   )}
@@ -481,20 +526,20 @@ export function HeroSection() {
                 ref={midBeatRef}
                 className="pointer-events-none invisible absolute inset-0 flex flex-col justify-center opacity-0"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F3EAE3] sm:tracking-[0.26em]">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-[#FF2A2A]">
                   — CREATIVE TECHNOLOGY &amp; AI
                 </p>
-                <p className="mt-2 max-w-xs text-xs font-semibold uppercase leading-relaxed tracking-[0.06em] text-white sm:text-sm">
-                  COMBINING WEB DEVELOPMENT, AI TOOLS, AND CINEMATIC VIDEO
+                <p className="mt-2 max-w-sm font-sans text-xs font-medium uppercase leading-relaxed tracking-[0.06em] text-white sm:text-sm">
+                  COMBINING WEB SYSTEMS, INTELLIGENT AUTOMATION, AND CINEMATIC
                   CRAFT.
                 </p>
               </div>
             )}
           </div>
 
-          <div className="hidden md:block md:col-span-1 lg:col-span-5" />
+          <div className="hidden md:block md:col-span-1 lg:col-span-4" />
 
-          {/* Mid-Right White Floating Project Card */}
+          {/* Right Concept Column: Glass AI Preview Card */}
           <motion.div
             ref={floatingProjectRef}
             initial={{ opacity: 0, x: 24, y: 12 }}
@@ -508,22 +553,18 @@ export function HeroSection() {
                   type="button"
                   onClick={() => scrollTo("projects")}
                   data-cursor-label="WORK"
-                  className="group w-[196px] bg-white p-2 text-left shadow-[0_24px_60px_rgba(10,9,9,0.45)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:w-[235px]"
+                  className="group w-[205px] rounded-[20px] border border-white/15 bg-[#0A0A0C]/85 p-2.5 text-left shadow-[0_24px_60px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#FF2A2A]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] lg:w-[238px]"
                 >
-                  <div className="relative h-32 w-full overflow-hidden bg-[#0A0909]">
+                  <div className="relative h-32 w-full overflow-hidden rounded-[14px] border border-white/10 bg-black">
                     <ProjectPreviewArt variant={flagshipProject.previewVariant} />
                   </div>
-                  <div className="flex items-center justify-between pt-2.5 pb-1 px-1">
-                    <span className="inline-flex items-center gap-1.5 font-heading text-[11px] font-bold uppercase tracking-wider text-[#0A0909]">
-                      <Sparkles
-                        className={`h-3 w-3 text-[#D94318] ${
-                          prefersReducedMotion ? "" : "animate-slow-spin"
-                        }`}
-                      />
+                  <div className="flex items-center justify-between px-1.5 pt-2.5 pb-1">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-white">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A] shadow-[0_0_8px_#FF2A2A]" />
                       RAWAT AI
                     </span>
-                    <span className="font-mono text-[10px] text-[#0A0909]/65">
-                      /Web &amp; AI
+                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/45">
+                      /SYSTEM
                     </span>
                   </div>
                 </button>
@@ -532,25 +573,25 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Bottom Row: Signature Animated RAWAT Name + Telemetry + Let's Talk Widget */}
+        {/* Bottom Row: Signature RAWAT Brand Lockup + Scrub HUD + Glass Connect Pill */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end sm:gap-5">
           <div ref={fgTitleRef} className="space-y-1">
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.16 }}
-              className="font-mono text-[11px] font-medium tracking-[0.12em] text-white sm:text-xs"
+              className="font-mono text-[10px] font-bold tracking-[0.2em] text-white/45 sm:text-xs"
             >
-              ©2026
+              PORTFOLIO // 2026
             </motion.p>
 
-            {/* Signature Kinetic Split-Letter Interactive Shimmer RAWAT Name */}
+            {/* Interactive Split-Letter Shimmer RAWAT Brand */}
             <div className="overflow-hidden py-0.5 sm:py-1">
               <h1
                 ref={fgWordmarkRef}
                 aria-label="RAWAT"
                 data-cursor-label="RAWAT"
-                className="inline-flex font-display text-[clamp(3.35rem,14vw,9.4rem)] font-bold uppercase leading-[0.82] tracking-[-0.04em] sm:text-[clamp(4.2rem,11.5vw,9.4rem)]"
+                className="inline-flex font-mono text-[clamp(3.35rem,14vw,8.6rem)] font-bold uppercase leading-[0.84] tracking-[-0.06em] sm:text-[clamp(4.2rem,11vw,8.6rem)]"
               >
                 {RAWAT_LETTERS.map((char, idx) => (
                   <motion.span
@@ -575,11 +616,16 @@ export function HeroSection() {
                       delay: 0.18 + idx * 0.065,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="rawat-name-shimmer inline-block cursor-default will-change-transform drop-shadow-[0_12px_30px_rgba(10,9,9,0.35)]"
+                    className={`inline-block cursor-default will-change-transform ${
+                      idx >= 3
+                        ? "text-[#FF2A2A] drop-shadow-[0_0_24px_rgba(255,42,42,0.35)]"
+                        : "rawat-name-shimmer"
+                    }`}
                   >
                     {char}
                   </motion.span>
                 ))}
+                <span className="font-mono text-[#FF2A2A]">.</span>
               </h1>
             </div>
 
@@ -587,32 +633,32 @@ export function HeroSection() {
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.52 }}
-              className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#F3EAE3] sm:text-[10px] sm:tracking-[0.24em]"
+              className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/55 sm:text-[10px] sm:tracking-[0.24em]"
             >
-              CREATIVE DEVELOPER &amp; DIGITAL CREATOR
+              {HERO_COPY.topLabel}
             </motion.p>
           </div>
 
-          <div className="flex flex-wrap items-end justify-between gap-2.5 sm:justify-end sm:gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-2.5 sm:justify-end sm:gap-3.5">
             {!posterFallbackOnly && (
-              <div className="flex flex-col gap-1 border border-white/25 bg-[#0A0909]/85 px-2.5 py-1.5 backdrop-blur-md sm:gap-1.5 sm:px-3.5 sm:py-2">
-                <div className="flex items-center justify-between gap-3 font-mono text-[8px] uppercase tracking-[0.16em] text-[#F3EAE3] sm:gap-4 sm:text-[9px] sm:tracking-[0.18em]">
+              <div className="flex flex-col gap-1.5 rounded-2xl border border-white/[0.12] bg-[#0A0A0C]/85 px-3.5 py-2 backdrop-blur-md">
+                <div className="flex items-center justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.16em] text-white/60">
                   <span ref={scrubFrameRef}>FRAME 001 / {TOTAL_FRAMES}</span>
-                  <span ref={scrubPercentRef} className="tabular-nums text-[#FF6B3D]">
+                  <span ref={scrubPercentRef} className="tabular-nums text-[#FF2A2A]">
                     00%
                   </span>
                 </div>
-                <div className="h-[3px] w-24 overflow-hidden bg-white/15 sm:w-40">
+                <div className="h-[2px] w-24 overflow-hidden rounded-full bg-white/15 sm:w-40">
                   <div
                     ref={scrubProgressBarRef}
                     style={{ transform: "scaleX(0)" }}
-                    className="h-full w-full origin-left bg-gradient-to-r from-[#FF6B3D] to-white"
+                    className="h-full w-full origin-left bg-gradient-to-r from-[#FF2A2A] to-white"
                   />
                 </div>
               </div>
             )}
 
-            {/* Executive Obsidian Profile / Let's Talk Floating Card */}
+            {/* Glass Let's Talk Floating Card */}
             <motion.div
               ref={floatingProfileRef}
               initial={{ opacity: 0, y: 20 }}
@@ -624,39 +670,35 @@ export function HeroSection() {
                   type="button"
                   onClick={() => scrollTo("contact")}
                   data-cursor-label="TALK"
-                  className="group flex items-center gap-2.5 border border-white/20 bg-[#0A0909] p-2 text-left shadow-[0_24px_60px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:-translate-y-1 hover:border-[#FF6B3D]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:gap-3.5 sm:p-2.5"
+                  className="group flex items-center gap-2.5 rounded-[20px] border border-white/[0.14] bg-[#0A0A0C]/90 p-2 text-left shadow-[0_24px_60px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#FF2A2A]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] sm:gap-3.5 sm:p-2.5"
                 >
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden bg-[#121010] sm:h-14 sm:w-14">
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black sm:h-14 sm:w-14">
                     <Image
                       src="/media/rawat-portrait.jpg"
                       alt="RAWAT contact avatar"
                       fill
                       sizes="56px"
-                      className="object-cover object-[50%_12%]"
+                      className="object-cover object-[50%_12%] grayscale contrast-125"
                     />
                   </div>
 
-                  <div className="relative min-w-[100px] pr-1 sm:min-w-[120px]">
+                  <div className="relative min-w-[100px] pr-1 sm:min-w-[126px]">
                     <span
                       aria-hidden="true"
-                      className={`absolute right-0 top-0 font-mono text-[10px] leading-none text-[#FF6B3D] sm:text-[11px] ${
-                        prefersReducedMotion ? "" : "animate-slow-spin"
-                      }`}
-                    >
-                      ✻
-                    </span>
-                    <p className="font-mono text-[9px] text-[#B2A8A1] sm:text-[10px]">
-                      Let&apos;s Talk
+                      className="absolute right-0 top-0.5 h-2 w-2 rounded-full bg-[#FF2A2A] shadow-[0_0_8px_#FF2A2A]"
+                    />
+                    <p className="font-mono text-[9px] lowercase tracking-[0.1em] text-white/45 sm:text-[10px]">
+                      let&apos;s talk
                     </p>
-                    <p className="mt-0.5 font-heading text-xs font-bold text-white sm:text-sm">
-                      RAWAT
+                    <p className="mt-0.5 font-mono text-xs font-bold tracking-tight text-white sm:text-sm">
+                      rawat.
                     </p>
-                    <p className="font-sans text-[10px] font-medium text-[#FF6B3D] sm:text-[11px]">
-                      Creative Developer
+                    <p className="font-sans text-[10px] font-medium text-[#FF2A2A] sm:text-[11px]">
+                      All-Round Dev
                     </p>
                   </div>
 
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-white text-[#0A0909] transition-colors duration-300 group-hover:bg-[#E84E24] group-hover:text-white sm:h-11 sm:w-11">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-black transition-all duration-300 group-hover:bg-[#FF2A2A] group-hover:text-white sm:h-11 sm:w-11">
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </button>

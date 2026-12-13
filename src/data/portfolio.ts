@@ -441,7 +441,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["AI Assistant Concept", "Gemini API", "Python", "UI/UX"],
     previewVariant: "ai-assistant",
-    accentHex: "#D94318",
+    accentHex: "#FF2A2A",
   },
   {
     id: "broken-star-ff-esports",
@@ -460,7 +460,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["Esports Concept", "Web Platform", "Database Design", "Admin UI"],
     previewVariant: "esports-arena",
-    accentHex: "#F05225",
+    accentHex: "#FFFFFF",
   },
   {
     id: "rawat-card-store",
@@ -479,7 +479,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["E-Commerce Concept", "Frontend UI", "API Workflows", "Admin Panel"],
     previewVariant: "card-store",
-    accentHex: "#FF6235",
+    accentHex: "#FF2A2A",
   },
   {
     id: "rawat-delivery",
@@ -498,7 +498,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["App Concept", "Workflow Design", "Responsive UI", "Backend Logic"],
     previewVariant: "delivery-hub",
-    accentHex: "#E84C22",
+    accentHex: "#FFFFFF",
   },
   {
     id: "music-studio",
@@ -517,7 +517,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["Brand Identity", "Creative Design", "Motion Concept", "Media"],
     previewVariant: "music-studio",
-    accentHex: "#F5E8DF",
+    accentHex: "#FFFFFF",
   },
   {
     id: "personal-portfolio",
@@ -536,7 +536,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["Next.js", "TypeScript", "Framer Motion", "GSAP", "Tailwind CSS"],
     previewVariant: "portfolio-cinema",
-    accentHex: "#D94318",
+    accentHex: "#FF2A2A",
     liveAnchor: "#home",
   },
 ];

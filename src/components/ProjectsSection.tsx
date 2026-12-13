@@ -71,15 +71,15 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative overflow-hidden border-t border-white/10 bg-[#0A0909] py-16 sm:py-24 lg:py-32"
+      className="relative overflow-hidden border-t border-white/[0.06] bg-[#000000] py-16 sm:py-24 lg:py-32"
     >
-      <ArchitecturalGridOverlay className="opacity-25" />
+      <ArchitecturalGridOverlay className="opacity-20" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-24 top-1/3 h-[340px] w-[340px] rounded-full sm:h-[420px] sm:w-[420px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(232,78,36,0.14) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(255,42,42,0.12) 0%, transparent 70%)",
         }}
       />
 
@@ -89,7 +89,7 @@ export function ProjectsSection() {
             index="03"
             eyebrow="SELECTED WORK & CONCEPTS"
             headingLeading="FEATURED"
-            headingAccent="PROJECTS."
+            headingAccent="projects."
             description="Digital product concepts, interactive experiences, and platform architectures built to explore modern code, AI, and creative design."
           />
 
@@ -113,17 +113,17 @@ export function ProjectsSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`relative min-h-[44px] border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D] sm:tracking-[0.2em] ${
+                  className={`relative min-h-[42px] rounded-full border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] ${
                     active
-                      ? "border-[#E84E24]/70 text-white"
-                      : "border-white/10 bg-[#121010]/70 text-[#B2A8A1] hover:border-white/25 hover:text-white"
+                      ? "border-[#FF2A2A]/70 text-white"
+                      : "border-white/[0.1] bg-white/[0.02] text-white/50 hover:border-white/25 hover:text-white"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="projectsFilterHighlight"
                       transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 -z-10 bg-gradient-to-r from-[#C93B14] to-[#E84E24]"
+                      className="absolute inset-0 -z-10 rounded-full bg-[#FF2A2A]"
                     />
                   )}
                   {tab.label}
@@ -158,22 +158,22 @@ export function ProjectsSection() {
                 <SpotlightCard
                   enableTilt
                   cursorLabel="INSPECT"
-                  spotlightColor="rgba(255, 107, 61, 0.2)"
-                  className="flex h-full flex-col justify-between border border-white/10 bg-[#121010] transition-all duration-400 hover:border-[#FF6B3D]/70 hover:shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
+                  spotlightColor="rgba(255, 42, 42, 0.2)"
+                  className="flex h-full flex-col justify-between rounded-[24px] border border-white/[0.08] bg-[#0A0A0C] transition-all duration-400 hover:border-[#FF2A2A]/60 hover:shadow-[0_24px_70px_rgba(0,0,0,0.8)]"
                 >
                   <div className="relative z-10">
                     <div
-                      className={`relative w-full overflow-hidden border-b border-white/10 ${
+                      className={`relative w-full overflow-hidden border-b border-white/[0.08] ${
                         isWidescreenHighlight ? "h-56 sm:h-68" : "h-48 sm:h-56"
                       }`}
                     >
                       <ProjectPreviewArt variant={project.previewVariant} />
-                      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 border border-white/15 bg-[#0A0909]/90 px-2.5 py-1 backdrop-blur-md sm:left-4 sm:top-4 sm:gap-2.5 sm:px-3">
-                        <span className="font-mono text-[10px] font-semibold text-[#FF6B3D]">
+                      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-full border border-white/15 bg-black/85 px-3 py-1 backdrop-blur-md sm:left-4 sm:top-4 sm:gap-2.5">
+                        <span className="font-mono text-[10px] font-bold text-[#FF2A2A]">
                           {project.number}
                         </span>
                         <span className="h-3 w-[1px] bg-white/15" />
-                        <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#F8F6F4]">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/85">
                           {project.status === "LIVE EXPERIENCE"
                             ? "LIVE EXPERIENCE"
                             : "CONCEPT ARCHITECTURE"}
@@ -182,13 +182,13 @@ export function ProjectsSection() {
                     </div>
 
                     <div className="p-5 sm:p-7">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF6B3D]">
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF2A2A]">
                         {project.category}
                       </p>
-                      <h3 className="mt-2 font-heading text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[#FF6B3D] sm:text-2xl">
+                      <h3 className="mt-2 font-sans text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[#FF2A2A] sm:text-2xl">
                         {project.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#B2A8A1] sm:mt-3 sm:text-base">
+                      <p className="mt-2.5 font-sans text-sm leading-relaxed text-white/55 sm:mt-3 sm:text-base">
                         {project.shortDescription}
                       </p>
 
@@ -196,7 +196,7 @@ export function ProjectsSection() {
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#F8F6F4]"
+                            className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white/75"
                           >
                             {tag}
                           </span>
@@ -205,12 +205,12 @@ export function ProjectsSection() {
                     </div>
                   </div>
 
-                  <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/10 bg-[#0E0D0D]/95 px-5 py-3.5 sm:px-7 sm:py-4">
+                  <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/[0.08] bg-black/60 px-5 py-3.5 sm:px-7 sm:py-4">
                     <MagneticWrapper strength={0.18}>
                       <button
                         type="button"
                         onClick={() => setActiveProject(project)}
-                        className="group/btn inline-flex min-h-[40px] items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:text-[#FF6B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D]"
+                        className="group/btn inline-flex min-h-[40px] items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:text-[#FF2A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A]"
                       >
                         <span>VIEW PROJECT</span>
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
@@ -223,13 +223,13 @@ export function ProjectsSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${project.title} GitHub repository`}
-                        className="inline-flex items-center gap-1.5 border border-white/15 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B2A8A1] transition-colors hover:border-[#FF6B3D]/60 hover:text-white"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/75 transition-colors hover:border-[#FF2A2A] hover:text-white"
                       >
                         <GitHubVectorIcon className="h-3.5 w-3.5" />
                         <span>GITHUB</span>
                       </a>
                     ) : (
-                      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#B2A8A1]/70">
+                      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/40">
                         {project.status === "LIVE EXPERIENCE"
                           ? "INTERACTIVE"
                           : "CONCEPT SPEC"}

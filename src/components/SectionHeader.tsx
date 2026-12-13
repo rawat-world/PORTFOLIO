@@ -104,41 +104,41 @@ export function SectionHeader({
       className={centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}
     >
       <div
-        className={`header-eyebrow mb-3 inline-flex items-center gap-3 ${
+        className={`header-eyebrow mb-3 inline-flex items-center gap-2.5 ${
           centered ? "justify-center" : ""
         }`}
       >
         <span
-          className={`h-2 w-2 ${
+          className={`h-1.5 w-1.5 rounded-full ${
             isOrange
-              ? "bg-white shadow-[0_0_10px_rgba(255,255,255,0.85)]"
-              : "bg-[#FF6B3D] shadow-[0_0_12px_rgba(255,107,61,0.9)]"
+              ? "bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]"
+              : "bg-[#FF2A2A] shadow-[0_0_12px_rgba(255,42,42,0.9)]"
           }`}
         />
         <span
-          className={`font-mono text-[10px] uppercase tracking-[0.2em] sm:text-[11px] sm:tracking-[0.26em] ${
-            isOrange ? "text-white/90" : "text-[#B2A8A1]"
+          className={`font-mono text-[10px] font-bold uppercase tracking-[0.2em] sm:text-xs sm:tracking-[0.22em] ${
+            isOrange ? "text-white/90" : "text-[#FF2A2A]"
           }`}
         >
-          {index} — {eyebrow}
+          {index} {"//"} {eyebrow}
         </span>
       </div>
 
       <div
-        className={`header-accent-bar mb-4 h-[2px] w-20 origin-left sm:w-24 ${
+        className={`header-accent-bar mb-5 h-[1px] w-24 origin-left sm:w-28 ${
           centered ? "mx-auto" : ""
         } ${
           isOrange
-            ? "bg-gradient-to-r from-[#0A0909] via-white to-transparent"
-            : "bg-gradient-to-r from-[#FF6B3D] via-white/40 to-transparent"
+            ? "bg-gradient-to-r from-black via-white to-transparent"
+            : "bg-gradient-to-r from-[#FF2A2A] via-white/25 to-transparent"
         }`}
       />
 
-      <h2 className="font-display text-[clamp(1.95rem,7vw,4.75rem)] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-white sm:text-[clamp(2.5rem,5.8vw,4.75rem)] sm:leading-[0.94]">
+      <h2 className="font-mono text-[clamp(1.85rem,6.6vw,3.6rem)] font-bold uppercase leading-[1.06] tracking-[-0.04em] text-white">
         {leadingWords.map((word, wIdx) => (
           <span
             key={`lead-${wIdx}`}
-            className="mr-[0.24em] inline-block overflow-hidden align-bottom"
+            className="mr-[0.24em] inline-block overflow-hidden align-baseline"
           >
             <span className="header-word inline-block will-change-transform">
               {word}
@@ -149,13 +149,13 @@ export function SectionHeader({
         {accentWords.map((word, wIdx) => (
           <span
             key={`acc-${wIdx}`}
-            className="mr-[0.24em] inline-block overflow-hidden align-bottom last:mr-0"
+            className="mr-[0.24em] inline-block overflow-hidden align-baseline last:mr-0"
           >
             <span
               className={`header-word inline-block will-change-transform ${
                 isOrange
-                  ? "text-[#0A0909]"
-                  : "bg-gradient-to-r from-[#FF6B3D] via-[#E84E24] to-[#F3EAE3] bg-clip-text text-transparent"
+                  ? "serif-italic text-black"
+                  : "serif-italic text-[#FF2A2A]"
               }`}
             >
               {word}
@@ -166,8 +166,8 @@ export function SectionHeader({
 
       {description && (
         <p
-          className={`header-desc mt-4 text-base leading-relaxed sm:text-lg ${
-            isOrange ? "text-white/90" : "text-[#B2A8A1]"
+          className={`header-desc mt-4 font-sans text-sm leading-relaxed sm:text-base ${
+            isOrange ? "text-white/90" : "text-white/50"
           } ${centered ? "mx-auto max-w-2xl" : "max-w-2xl"}`}
         >
           {description}

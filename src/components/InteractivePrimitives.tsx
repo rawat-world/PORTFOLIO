@@ -98,7 +98,7 @@ interface SpotlightCardProps {
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(255, 98, 53, 0.24)",
+  spotlightColor = "rgba(255, 42, 42, 0.2)",
   cursorLabel,
   enableTilt = false,
 }: SpotlightCardProps) {
@@ -164,12 +164,12 @@ export function SpotlightCard({
       {/* Animated top energy line on hover */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 right-0 top-0 z-20 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-white via-[#FF6235] to-[#F05225] transition-transform duration-500 ease-out group-hover:scale-x-100"
+        className="pointer-events-none absolute left-0 right-0 top-0 z-20 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-[#FF2A2A] via-white to-transparent transition-transform duration-500 ease-out group-hover:scale-x-100"
       />
       {/* Corner micro accents on hover */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-1.5 right-1.5 z-20 h-2 w-2 border-b border-r border-white/0 transition-colors duration-300 group-hover:border-[#FF6235]"
+        className="pointer-events-none absolute bottom-2.5 right-2.5 z-20 h-2 w-2 border-b border-r border-white/0 transition-colors duration-300 group-hover:border-[#FF2A2A]"
       />
       {/* Pointer-tracked radial glow rendered only on mouse devices */}
       {interactivePointer && (
@@ -272,45 +272,39 @@ export function KineticMarquee({
   });
 
   return (
-    <div
-      aria-hidden="true"
-      className={`relative w-full overflow-hidden border-y py-4 select-none ${
-        isVermilion
-          ? "border-white/20 bg-[#C93B14]"
-          : "border-white/[0.08] bg-[#121010]"
-      }`}
-    >
       <div
-        className={`pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-16 sm:w-28 bg-gradient-to-r to-transparent ${
-          isVermilion ? "from-[#C93B14]" : "from-[#121010]"
-        }`}
-      />
-      <div
-        className={`pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-16 sm:w-28 bg-gradient-to-l to-transparent ${
-          isVermilion ? "from-[#C93B14]" : "from-[#121010]"
-        }`}
-      />
-
-      <motion.div
-        style={prefersReducedMotion ? undefined : { x: xPercent }}
-        className="flex w-max items-center gap-7 whitespace-nowrap will-change-transform sm:gap-10"
+        aria-hidden="true"
+        className="relative w-full overflow-hidden border-y border-white/[0.06] bg-[#050505] py-4 select-none sm:py-5"
       >
-        {[...items, ...items, ...items, ...items].map((label, idx) => (
-          <span
-            key={`${label}-${idx}`}
-            className={`inline-flex items-center gap-7 font-mono text-[10px] uppercase tracking-[0.22em] sm:gap-10 sm:text-[11px] sm:tracking-[0.28em] ${
-              isVermilion ? "font-semibold text-white" : "text-[#B2A8A1]"
-            }`}
-          >
-            <span>{label}</span>
+        <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-16 bg-gradient-to-r from-[#050505] to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-16 bg-gradient-to-l from-[#050505] to-transparent sm:w-28" />
+
+        <motion.div
+          style={prefersReducedMotion ? undefined : { x: xPercent }}
+          className="flex w-max items-center gap-8 whitespace-nowrap will-change-transform sm:gap-12"
+        >
+          {[...items, ...items, ...items, ...items].map((label, idx) => (
             <span
-              className={`h-1.5 w-1.5 rotate-45 ${
-                isVermilion ? "bg-[#0A0909]" : "bg-[#FF6B3D]"
-              }`}
-            />
-          </span>
-        ))}
-      </motion.div>
-    </div>
+              key={`${label}-${idx}`}
+              className="group/item inline-flex items-center gap-8 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-white/30 transition-colors hover:text-white sm:gap-12 sm:text-xs sm:tracking-[0.26em]"
+            >
+              <span
+                className={
+                  isVermilion
+                    ? "text-white/45 transition-colors hover:text-[#FF2A2A]"
+                    : "transition-colors hover:text-[#FF2A2A]"
+                }
+              >
+                {label}
+              </span>
+              <span
+                className={`h-1.5 w-1.5 rotate-45 ${
+                  isVermilion ? "bg-[#FF2A2A]" : "bg-white/25"
+                }`}
+              />
+            </span>
+          ))}
+        </motion.div>
+      </div>
   );
 }

@@ -71,15 +71,15 @@ export function JourneySection() {
   return (
     <section
       id="journey"
-      className="relative overflow-hidden border-t border-white/10 bg-[#121010] py-16 sm:py-24 lg:py-32"
+      className="relative overflow-hidden border-t border-white/[0.06] bg-[#0A0A0C] py-16 sm:py-24 lg:py-32"
     >
-      <ArchitecturalGridOverlay className="opacity-25" />
+      <ArchitecturalGridOverlay className="opacity-20" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-24 bottom-1/4 h-[300px] w-[300px] rounded-full sm:h-[380px] sm:w-[380px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(232,78,36,0.14) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(255,42,42,0.12) 0%, transparent 70%)",
         }}
       />
 
@@ -91,20 +91,20 @@ export function JourneySection() {
                 index="04"
                 eyebrow="EVOLUTION & CONTINUOUS LEARNING"
                 headingLeading="MY JOURNEY OF"
-                headingAccent="BUILDING."
+                headingAccent="building."
                 description="An ongoing progression shaped by curiosity, hands-on experimentation, and building real digital ideas step by step."
                 tone="dark"
               />
 
               <SpotlightCard
-                spotlightColor="rgba(255, 107, 61, 0.16)"
-                className="border border-white/10 bg-[#0A0909] p-5 shadow-[0_16px_45px_rgba(0,0,0,0.45)]"
+                spotlightColor="rgba(255, 42, 42, 0.16)"
+                className="rounded-[20px] border border-white/[0.08] bg-black/80 p-5 shadow-[0_16px_45px_rgba(0,0,0,0.5)]"
               >
-                <div className="relative z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#F8F6F4]">
+                <div className="relative z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/75">
                   <span>PROGRESSIVE PATH</span>
-                  <span className="text-[#FF6B3D]">07 STAGES</span>
+                  <span className="font-bold text-[#FF2A2A]">07 STAGES</span>
                 </div>
-                <p className="relative z-10 mt-3 text-sm leading-relaxed text-[#B2A8A1]">
+                <p className="relative z-10 mt-3 font-sans text-sm leading-relaxed text-white/50">
                   Every stage builds directly on practical problem-solving—moving
                   from foundational syntax into web systems, AI integrations, and
                   creative technology.
@@ -125,14 +125,14 @@ export function JourneySection() {
               ref={spineRef}
               aria-hidden="true"
               style={{ transformOrigin: "top center" }}
-              className="absolute bottom-2 left-2.5 top-2 w-[2px] bg-gradient-to-b from-[#FF6B3D] via-[#E84E24] to-white shadow-[0_0_16px_rgba(232,78,36,0.75)] sm:left-4"
+              className="absolute bottom-2 left-2.5 top-2 w-[2px] bg-gradient-to-b from-[#FF2A2A] via-white/80 to-[#FF2A2A] shadow-[0_0_16px_rgba(255,42,42,0.8)] sm:left-4"
             />
             {!prefersReducedMotion && (
               <span
                 ref={travelerOrbRef}
                 aria-hidden="true"
                 style={{ top: "0%" }}
-                className="pointer-events-none absolute left-[5px] z-10 h-3 w-3 -translate-y-1/2 rounded-full border border-white bg-[#FF6B3D] shadow-[0_0_18px_rgba(255,107,61,1)] sm:left-[11px]"
+                className="pointer-events-none absolute left-[5px] z-10 h-3 w-3 -translate-y-1/2 rounded-full border border-white bg-[#FF2A2A] shadow-[0_0_18px_rgba(255,42,42,1)] sm:left-[11px]"
               />
             )}
 
@@ -144,38 +144,38 @@ export function JourneySection() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[25px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#FF6B3D] bg-[#0A0909] transition-transform duration-300 group-hover:scale-125 group-hover:border-white sm:-left-[39px] sm:top-7"
+                    className="absolute -left-[25px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#FF2A2A] bg-black transition-transform duration-300 group-hover:scale-125 group-hover:border-white sm:-left-[39px] sm:top-7"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B3D]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A]" />
                   </span>
 
                   <SpotlightCard
                     enableTilt
-                    spotlightColor="rgba(255, 107, 61, 0.16)"
-                    className="border border-white/10 bg-[#0A0909] p-5 shadow-[0_16px_45px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-[#FF6B3D]/60 hover:bg-[#161312] sm:p-7"
+                    spotlightColor="rgba(255, 42, 42, 0.16)"
+                    className="rounded-[20px] border border-white/[0.08] bg-black/80 p-5 shadow-[0_16px_45px_rgba(0,0,0,0.45)] transition-all duration-300 hover:border-[#FF2A2A]/55 hover:bg-white/[0.03] sm:p-7"
                   >
                     <div className="relative z-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                       <div>
                         <div className="flex items-center gap-3">
-                          <span className="font-mono text-xs font-semibold text-[#FF6B3D]">
+                          <span className="font-mono text-xs font-bold text-[#FF2A2A]">
                             STAGE {milestone.step}
                           </span>
                           <span className="h-1 w-1 rounded-full bg-white/25" />
-                          <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#B2A8A1]">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
                             {milestone.phase}
                           </span>
                         </div>
-                        <h3 className="mt-2 font-heading text-xl font-bold text-white transition-colors group-hover:text-[#FF6B3D] sm:text-2xl">
+                        <h3 className="mt-2 font-sans text-xl font-bold text-white transition-colors group-hover:text-[#FF2A2A] sm:text-2xl">
                           {milestone.title}
                         </h3>
                       </div>
 
-                      <span className="self-start border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#F8F6F4] sm:self-center">
+                      <span className="self-start rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/75 sm:self-center">
                         ONGOING PATH
                       </span>
                     </div>
 
-                    <p className="relative z-10 mt-3 text-sm leading-relaxed text-[#B2A8A1] sm:text-base">
+                    <p className="relative z-10 mt-3 font-sans text-sm leading-relaxed text-white/55 sm:text-base">
                       {milestone.description}
                     </p>
                   </SpotlightCard>

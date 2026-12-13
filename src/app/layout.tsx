@@ -1,17 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/barlow-condensed/600.css";
-import "@fontsource/barlow-condensed/700.css";
-import "@fontsource/barlow-condensed/800.css";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/600.css";
-import "@fontsource/space-grotesk/700.css";
-import "@fontsource/plus-jakarta-sans/400.css";
-import "@fontsource/plus-jakarta-sans/500.css";
-import "@fontsource/plus-jakarta-sans/600.css";
-import "@fontsource/plus-jakarta-sans/700.css";
-import "@fontsource/jetbrains-mono/400.css";
-import "@fontsource/jetbrains-mono/500.css";
-import "@fontsource/jetbrains-mono/600.css";
+import "@fontsource/inter/300.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/800.css";
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/700.css";
+import "@fontsource/playfair-display/400-italic.css";
+import "@fontsource/playfair-display/600-italic.css";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { SITE_CONFIG } from "@/data/portfolio";
@@ -24,10 +21,11 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.description,
   keywords: [
     "RAWAT",
+    "All-Round Developer",
     "Creative Developer",
     "Digital Creator",
     "Web Development",
-    "AI Tools",
+    "Artificial Intelligence",
     "Portfolio",
     "Next.js",
   ],
@@ -40,7 +38,7 @@ export const metadata: Metadata = {
         url: "/media/rawat-hero-poster.jpg",
         width: 1280,
         height: 720,
-        alt: "RAWAT — Creative Developer & Digital Creator",
+        alt: "RAWAT — All-Round Developer & Digital Creator",
       },
     ],
   },
@@ -53,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0909",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
@@ -65,10 +63,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-[#0a0909] text-[#f8f6f4] antialiased">
+      <body className="bg-[#000000] text-[#ffffff] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:bg-[#E84E24] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-[#FF2A2A] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:text-white"
         >
           Skip to main content
         </a>

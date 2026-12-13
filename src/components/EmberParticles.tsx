@@ -82,8 +82,8 @@ export function EmberParticles({ density = 28 }: { density?: number }) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = p.warm
-            ? `rgba(255, 130, 75, ${p.alpha})`
-            : `rgba(255, 255, 255, ${p.alpha * 0.85})`;
+            ? `rgba(255, 42, 42, ${p.alpha})`
+            : `rgba(255, 255, 255, ${p.alpha * 0.72})`;
           ctx.fill();
         }
       }

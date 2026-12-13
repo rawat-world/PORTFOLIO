@@ -103,15 +103,15 @@ export function SocialSection() {
   return (
     <section
       id="social"
-      className="relative overflow-hidden border-t border-white/10 bg-[#121010] py-16 sm:py-24 lg:py-32"
+      className="relative overflow-hidden border-t border-white/[0.06] bg-[#0A0A0C] py-16 sm:py-24 lg:py-32"
     >
-      <ArchitecturalGridOverlay className="opacity-25" />
+      <ArchitecturalGridOverlay className="opacity-20" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-0 h-[320px] w-[520px] -translate-x-1/2 rounded-full sm:h-[360px] sm:w-[620px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(232,78,36,0.14) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(255,42,42,0.12) 0%, transparent 70%)",
         }}
       />
 
@@ -120,7 +120,7 @@ export function SocialSection() {
           index="06"
           eyebrow="DIGITAL PRESENCE"
           headingLeading="CONNECT ACROSS"
-          headingAccent="PLATFORMS."
+          headingAccent="platforms."
           description="Follow my creative channels, gaming content, and digital experiments across official platforms."
           tone="dark"
         />
@@ -137,35 +137,35 @@ export function SocialSection() {
                 href={card.href}
                 target={card.external ? "_blank" : undefined}
                 rel={card.external ? "noopener noreferrer" : undefined}
-                className="social-platform-card block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D]"
+                className="social-platform-card block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A]"
               >
                 <SpotlightCard
                   enableTilt
                   cursorLabel="OPEN"
-                  spotlightColor="rgba(255, 107, 61, 0.18)"
-                  className="flex h-full flex-col justify-between border border-white/10 bg-[#0A0909] p-5 shadow-[0_18px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6B3D]/65 hover:bg-[#161312] sm:p-6"
+                  spotlightColor="rgba(255, 42, 42, 0.18)"
+                  className="flex h-full flex-col justify-between rounded-[20px] border border-white/[0.08] bg-black/80 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF2A2A]/60 hover:bg-white/[0.03] sm:p-6"
                 >
                   <div className="relative z-10">
                     <div className="flex items-center justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center border border-white/15 bg-[#121010] text-[#FF6B3D] transition-all duration-300 group-hover:rotate-[-6deg] group-hover:scale-110 group-hover:border-[#FF6B3D] group-hover:bg-[#E84E24] group-hover:text-white">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/12 bg-[#0A0A0C] text-[#FF2A2A] transition-all duration-300 group-hover:scale-110 group-hover:border-[#FF2A2A] group-hover:bg-[#FF2A2A] group-hover:text-white">
                         <Icon className="h-5 w-5" />
                       </span>
 
-                      <ArrowUpRight className="h-5 w-5 text-[#B2A8A1] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF6B3D]" />
+                      <ArrowUpRight className="h-5 w-5 text-white/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF2A2A]" />
                     </div>
 
-                    <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.24em] text-[#FF6B3D]">
+                    <p className="mt-6 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#FF2A2A]">
                       {card.platform}
                     </p>
-                    <h3 className="mt-1.5 break-words font-heading text-lg font-bold text-white transition-colors group-hover:text-[#FF6B3D]">
+                    <h3 className="mt-1.5 break-words font-sans text-lg font-bold text-white transition-colors group-hover:text-[#FF2A2A]">
                       {card.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#B2A8A1]">
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-white/50">
                       {card.subtitle}
                     </p>
                   </div>
 
-                  <div className="relative z-10 mt-6 border-t border-white/10 pt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#B2A8A1] transition-colors group-hover:text-white">
+                  <div className="relative z-10 mt-6 border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 transition-colors group-hover:text-white">
                     {card.external ? "OPEN EXTERNAL LINK" : "SEND DIRECT EMAIL"}
                   </div>
                 </SpotlightCard>

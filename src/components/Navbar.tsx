@@ -2,32 +2,24 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandMark } from "./BrandMark";
-import { MagneticWrapper } from "./InteractivePrimitives";
 import { NAV_ITEMS, SITE_CONFIG, YOUTUBE_CHANNELS } from "@/data/portfolio";
 
-const PRIMARY_NAV = [
-  { id: "home", label: "Home", count: null },
-  { id: "about", label: "About", count: null },
-  { id: "projects", label: "Work", count: "06" },
-  { id: "skills", label: "Services", count: "04" },
-  { id: "contact", label: "Contact", count: null },
+const CAPSULE_LINKS = [
+  { id: "home", label: "home" },
+  { id: "about", label: "about" },
+  { id: "skills", label: "skills" },
+  { id: "projects", label: "projects" },
+  { id: "journey", label: "journey" },
+  { id: "content", label: "youtube" },
+  { id: "contact", label: "contact" },
 ] as const;
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState("home");
+  const [activeId, setActiveId] = useState<string>("home");
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) =>
@@ -42,11 +34,12 @@ export function Navbar() {
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
+          const found = visible[0].target.id;
+          setActiveId(found === "social" ? "contact" : found);
         }
       },
       {
-        rootMargin: "-35% 0px -45% 0px",
+        rootMargin: "-32% 0px -48% 0px",
         threshold: [0.1, 0.35, 0.6],
       }
     );
@@ -83,16 +76,14 @@ export function Navbar() {
     }
   };
 
+  const indicatorTarget = hoveredId ?? activeId;
+
   return (
     <>
-      <header
-        className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "border-b border-white/10 bg-[#0A0909]/88 py-3.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
-            : "border-b border-transparent bg-transparent py-5"
-        }`}
-      >
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      {/* LOOP Signature Floating Liquid Glass Navigation Pill */}
+      <header className="pointer-events-none fixed left-0 right-0 top-4 z-50 flex justify-center px-3 sm:top-6 sm:px-6">
+        <div className="loop-glass-pill pointer-events-auto relative flex w-full max-w-[1120px] items-center justify-between gap-2 rounded-full px-3 py-1.5 sm:px-3.5">
+          {/* Left: Space Mono Brand + Red Dot */}
           <a
             href="#home"
             onClick={(e) => {
@@ -100,51 +91,69 @@ export function Navbar() {
               scrollToSection("home");
             }}
             aria-label="RAWAT — Back to top"
-            className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="relative z-10 rounded-full px-2.5 py-1 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A]"
           >
-            <BrandMark />
+            <BrandMark variant="pill" />
           </a>
 
+          {/* Center: Frosted Nav Channel with Liquid Mercury Indicator */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-6 md:flex lg:gap-10"
+            onMouseLeave={() => setHoveredId(null)}
+            className="relative z-10 hidden items-center rounded-full border border-white/[0.08] bg-black/35 p-1 shadow-[inset_0_1px_3px_rgba(0,0,0,0.45)] lg:flex"
           >
-            {PRIMARY_NAV.map((item) => {
-              const isActive =
-                activeId === item.id ||
-                (item.id === "skills" && activeId === "journey") ||
-                (item.id === "projects" && activeId === "content");
+            {CAPSULE_LINKS.map((item) => {
+              const isActive = activeId === item.id;
+              const hasPill = indicatorTarget === item.id;
+
               return (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
+                  onMouseEnter={() => setHoveredId(item.id)}
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToSection(item.id);
                   }}
-                  className={`group relative py-1 font-sans text-xs font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  className={`relative z-10 rounded-full px-3.5 py-1.5 font-sans text-xs font-medium tracking-[0.03em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] ${
                     isActive
-                      ? "text-white"
-                      : "text-white/80 hover:text-white"
+                      ? "text-[#FF4040] drop-shadow-[0_0_10px_rgba(255,42,42,0.65)]"
+                      : "text-white/55 hover:text-white"
                   }`}
                 >
-                  <span>{item.label}</span>
-                  {item.count && (
-                    <sup className="ml-0.5 font-mono text-[9px] text-white/70">
-                      ({item.count})
-                    </sup>
+                  {hasPill && (
+                    <motion.span
+                      layoutId="loopMercuryNavBead"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 32,
+                      }}
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-full border-t border-l border-white/50 bg-gradient-to-b from-white/[0.24] via-white/[0.08] to-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_2px_10px_rgba(0,0,0,0.35)] backdrop-blur-md"
+                    />
                   )}
-                  <span
-                    className={`absolute -bottom-0.5 left-0 h-[1.5px] transition-all duration-300 ${
-                      scrolled ? "bg-[#FF6B3D]" : "bg-white"
-                    } ${isActive ? "w-full" : "w-0 group-hover:w-full"}`}
-                  />
+                  <span className="whitespace-nowrap">
+                    {isActive ? `[ ${item.label} ]` : item.label}
+                  </span>
                 </a>
               );
             })}
           </nav>
 
-          <MagneticWrapper strength={0.22}>
+          {/* Right: Frosted Glass Capsule CTA + Mobile/Tablet Drawer Button */}
+          <div className="relative z-10 flex items-center gap-2">
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("contact");
+              }}
+              className="hidden min-h-[34px] items-center gap-1.5 rounded-full border-t border-l border-white/40 border-r border-b border-white/[0.08] bg-gradient-to-br from-white/[0.18] via-white/[0.06] to-white/[0.12] px-4 py-1.5 font-sans text-[11px] font-semibold lowercase tracking-[0.04em] text-white/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_4px_14px_rgba(0,0,0,0.35)] backdrop-blur-md transition-all duration-300 hover:border-t-white/75 hover:from-white/[0.28] hover:to-white/[0.18] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] sm:inline-flex"
+            >
+              <span>let&apos;s talk</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#FF2A2A]" />
+            </a>
+
             <button
               type="button"
               onClick={() => setDrawerOpen((prev) => !prev)}
@@ -152,92 +161,69 @@ export function Navbar() {
                 drawerOpen ? "Close navigation drawer" : "Open full navigation menu"
               }
               aria-expanded={drawerOpen}
-              className="group flex min-h-[44px] min-w-[44px] flex-col items-end justify-center gap-1.5 rounded-sm px-1 text-white transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.07] text-white transition-colors hover:border-[#FF2A2A] hover:bg-[#FF2A2A]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] lg:h-9 lg:w-9"
             >
               {drawerOpen ? (
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               ) : (
-                <>
-                  <span className="h-[2px] w-7 bg-white transition-all duration-300 group-hover:w-5" />
-                  <span className="h-[2px] w-7 bg-white transition-all duration-300 group-hover:w-7" />
-                </>
+                <Menu className="h-4 w-4" />
               )}
             </button>
-          </MagneticWrapper>
+          </div>
         </div>
       </header>
 
+      {/* LOOP Asymmetric Split Overlay Drawer (Black + High-Contrast #FF2A2A Red) */}
       <AnimatePresence>
         {drawerOpen && (
           <motion.div
-            key="editorial-nav-drawer"
-            initial={{ opacity: 0, y: -18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -18 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0A0909]/98 px-5 pb-8 pt-20 backdrop-blur-2xl sm:px-8 sm:pb-10 sm:pt-24"
+            key="loop-editorial-drawer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28 }}
+            className="fixed inset-0 z-50 flex flex-col bg-[#000000] md:flex-row"
             role="dialog"
             aria-modal="true"
             aria-label="Full Site Navigation"
           >
-            <div className="bg-architectural-grid pointer-events-none absolute inset-0 opacity-35" />
+            {/* Left Monochrome Identity Panel */}
+            <div className="flex flex-col justify-between border-b border-white/10 bg-[#000000] p-6 sm:p-10 md:w-[40%] md:border-b-0 md:border-r">
+              <div className="flex items-center justify-between">
+                <BrandMark variant="pill" />
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition-colors hover:border-[#FF2A2A] hover:bg-[#FF2A2A] md:hidden"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
 
-            <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-10 overflow-y-auto py-4 md:grid-cols-12">
-              <nav className="flex flex-col justify-center gap-1.5 md:col-span-7">
-                {NAV_ITEMS.map((item, index) => {
-                  const isActive = activeId === item.id;
-                  return (
-                    <motion.a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.035 * index, duration: 0.32 }}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollToSection(item.id);
-                      }}
-                      className={`group flex items-center justify-between border-b border-white/10 py-3 font-display text-2xl font-bold uppercase tracking-tight transition-colors sm:text-3xl ${
-                        isActive
-                          ? "text-[#FF6B3D]"
-                          : "text-white hover:text-[#FF6B3D]"
-                      }`}
-                    >
-                      <span className="flex items-center gap-4">
-                        <span className="font-mono text-xs text-[#B2A8A1]/65">
-                          0{index + 1}
-                        </span>
-                        {item.label}
-                      </span>
-                      <ArrowUpRight className="h-5 w-5 text-[#B2A8A1]/65 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                    </motion.a>
-                  );
-                })}
-              </nav>
-
-              <div className="flex flex-col justify-end space-y-6 border-t border-white/10 pt-6 md:col-span-5 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+              <div className="hidden space-y-6 md:block">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#FF6B3D]">
-                    DIRECT CONTACT
+                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#FF2A2A]">
+                    DIRECT EMAIL
                   </p>
                   <a
                     href={`mailto:${SITE_CONFIG.contactEmail}`}
-                    className="mt-2 block break-all font-heading text-lg font-semibold text-white hover:text-[#FF6B3D]"
+                    className="mt-2 block break-all font-sans text-base font-medium text-white hover:text-[#FF2A2A]"
                   >
                     {SITE_CONFIG.contactEmail}
                   </a>
                 </div>
 
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#FF6B3D]">
-                    CHANNELS &amp; PROFILES
+                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/45">
+                    CHANNELS
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-2.5">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     <a
                       href={SITE_CONFIG.instagram.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F3EAE3] transition-colors hover:border-[#FF6B3D] hover:text-white"
+                      className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/80 hover:border-[#FF2A2A] hover:text-white"
                     >
                       Instagram {SITE_CONFIG.instagram.handle}
                     </a>
@@ -247,17 +233,65 @@ export function Navbar() {
                         href={ch.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F3EAE3] transition-colors hover:border-[#FF6B3D] hover:text-white"
+                        className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/80 hover:border-[#FF2A2A] hover:text-white"
                       >
                         {ch.name}
                       </a>
                     ))}
                   </div>
                 </div>
+              </div>
 
-                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#B2A8A1]">
-                  ©2026 RAWAT — {SITE_CONFIG.tagline}
-                </p>
+              <p className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-white/35 md:block">
+                ©2026 RAWAT — ALL-ROUND DEVELOPER
+              </p>
+            </div>
+
+            {/* Right Bold Crimson Navigation Panel (LOOP .mobile-overlay-right signature) */}
+            <div className="relative flex flex-1 flex-col justify-between overflow-y-auto bg-[#FF2A2A] p-6 sm:p-10 md:w-[60%] md:p-12">
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Close navigation menu"
+                className="hidden h-11 w-11 items-center justify-center self-end rounded-full border border-black/20 text-black transition-all hover:border-black hover:bg-black hover:text-white md:flex"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              <nav className="my-auto flex flex-col">
+                {NAV_ITEMS.map((item, idx) => {
+                  const isActive = activeId === item.id;
+                  return (
+                    <motion.a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.03 * idx, duration: 0.28 }}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(item.id);
+                      }}
+                      className={`group flex items-end justify-between border-b border-black/15 py-3 transition-colors ${
+                        isActive ? "text-white" : "text-black hover:text-white"
+                      }`}
+                    >
+                      <span className="font-sans text-3xl font-black uppercase tracking-[-0.04em] sm:text-4xl lg:text-5xl">
+                        {item.label}
+                      </span>
+                      <span className="font-mono text-xs font-bold tracking-[0.14em] opacity-60 group-hover:opacity-100">
+                        0{idx + 1} ↗
+                      </span>
+                    </motion.a>
+                  );
+                })}
+              </nav>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/15 pt-4 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-black/80 md:hidden">
+                <a href={`mailto:${SITE_CONFIG.contactEmail}`}>
+                  {SITE_CONFIG.contactEmail}
+                </a>
+                <span>©2026 RAWAT</span>
               </div>
             </div>
           </motion.div>
