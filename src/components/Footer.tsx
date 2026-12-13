@@ -68,12 +68,12 @@ export function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative overflow-hidden border-t border-white/10 bg-[#080707] pt-20 pb-8"
+      className="relative overflow-hidden border-t border-white/10 bg-[#080707] pt-14 pb-8 sm:pt-20"
     >
       <div className="bg-architectural-grid pointer-events-none absolute inset-0 opacity-15" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-14 md:grid-cols-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 sm:gap-10 sm:pb-14 md:grid-cols-12">
           <div className="space-y-4 md:col-span-5">
             <BrandMark />
             <p className="max-w-sm text-sm leading-relaxed text-[#B2A8A1]">
@@ -152,22 +152,22 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="relative mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B2A8A1]/70">
+        <div className="relative mt-6 flex flex-col items-center justify-between gap-3 text-center sm:mt-8 sm:flex-row sm:gap-4 sm:text-left">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B2A8A1]/70 sm:text-[11px] sm:tracking-[0.22em]">
             ©2026 RAWAT — CREATIVE DEVELOPER &amp; DIGITAL CREATOR
           </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B2A8A1]/70">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B2A8A1]/70 sm:text-[11px] sm:tracking-[0.22em]">
             BUILT WITH NEXT.JS &amp; GSAP MOTION
           </p>
         </div>
 
         <div
           aria-hidden="true"
-          className="mt-10 overflow-hidden text-center select-none"
+          className="mt-8 overflow-hidden text-center select-none sm:mt-10"
         >
           <p
             ref={giantWordRef}
-            className="inline-flex items-baseline justify-center font-display text-[clamp(4.8rem,22vw,16.5rem)] font-bold uppercase leading-[0.78] tracking-[-0.04em] will-change-transform"
+            className="inline-flex items-baseline justify-center font-display text-[clamp(4rem,21vw,16.5rem)] font-bold uppercase leading-[0.78] tracking-[-0.04em] will-change-transform"
           >
             {FOOTER_LETTERS.map((char, idx) => (
               <motion.span

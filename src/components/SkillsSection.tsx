@@ -87,16 +87,20 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden border-t border-white/10 bg-[#121010] py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/10 bg-[#121010] py-16 sm:py-24 lg:py-32"
     >
       <ArchitecturalGridOverlay className="opacity-30" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-12 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(232,78,36,0.14)_0%,transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute -right-24 top-12 h-[340px] w-[340px] rounded-full sm:h-[420px] sm:w-[420px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(232,78,36,0.14) 0%, transparent 70%)",
+        }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-8">
           <SectionHeader
             index="02"
             eyebrow="SERVICES, SKILLS & CAPABILITIES"
@@ -106,7 +110,7 @@ export function SkillsSection() {
             tone="dark"
           />
 
-          <div className="border border-white/10 bg-[#0A0909]/95 px-4 py-3 backdrop-blur-md">
+          <div className="w-fit border border-white/10 bg-[#0A0909]/95 px-4 py-3 backdrop-blur-md">
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF6B3D]">
               CAPABILITY MATRIX
             </p>
@@ -120,14 +124,14 @@ export function SkillsSection() {
         <div
           role="tablist"
           aria-label="Skill Categories"
-          className="mt-12 flex flex-wrap gap-2.5 border-b border-white/10 pb-6"
+          className="no-scrollbar mt-10 flex flex-nowrap gap-2 overflow-x-auto border-b border-white/10 pb-4 sm:mt-12 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:pb-6"
         >
           <button
             type="button"
             role="tab"
             aria-selected={selectedTab === "all"}
             onClick={() => setSelectedTab("all")}
-            className={`relative inline-flex items-center gap-2 border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D] ${
+            className={`relative inline-flex min-h-[44px] shrink-0 items-center gap-2 border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D] sm:tracking-[0.18em] ${
               selectedTab === "all"
                 ? "border-[#E84E24]/70 text-white"
                 : "border-white/10 bg-[#0A0909]/60 text-[#B2A8A1] hover:border-white/25 hover:text-white"
@@ -159,7 +163,7 @@ export function SkillsSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedTab(category.id)}
-                className={`relative inline-flex items-center gap-2 border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D] ${
+                className={`relative inline-flex min-h-[44px] shrink-0 items-center gap-2 border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D] sm:tracking-[0.18em] ${
                   active
                     ? "border-[#E84E24]/70 text-white"
                     : "border-white/10 bg-[#0A0909]/60 text-[#B2A8A1] hover:border-white/25 hover:text-white"
@@ -187,11 +191,11 @@ export function SkillsSection() {
         </div>
 
         {/* Modular Engineering Racks */}
-        <div ref={gridContainerRef} className="mt-10 space-y-10">
+        <div ref={gridContainerRef} className="mt-8 space-y-8 sm:mt-10 sm:space-y-10">
           {visibleCategories.map((category) => (
             <div
               key={`${selectedTab}-${category.id}`}
-              className="skill-rack border border-white/10 bg-[#0E0D0D]/95 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:p-7"
+              className="skill-rack border border-white/10 bg-[#0E0D0D]/95 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:p-7"
             >
               {/* Rack Top Header */}
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -223,7 +227,7 @@ export function SkillsSection() {
               <div className="rack-divider my-6 h-[1px] w-full origin-left bg-gradient-to-r from-[#E84E24] via-white/20 to-transparent" />
 
               {/* Pro Modular Skill Slots Grid */}
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
                 {category.items.map((skill, idx) => {
                   const activeSegments = Math.min(
                     5,
@@ -245,7 +249,7 @@ export function SkillsSection() {
                       <SpotlightCard
                         enableTilt
                         spotlightColor="rgba(255, 107, 61, 0.2)"
-                        className="flex h-full flex-col justify-between border border-white/10 bg-[#141212] p-5 transition-all duration-300 hover:border-[#FF6B3D]/55 hover:bg-[#191615]"
+                        className="flex h-full flex-col justify-between border border-white/10 bg-[#141212] p-4 transition-all duration-300 hover:border-[#FF6B3D]/55 hover:bg-[#191615] sm:p-5"
                       >
                         {/* Top Metadata & Emblem */}
                         <div className="relative z-10">

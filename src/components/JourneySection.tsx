@@ -71,16 +71,20 @@ export function JourneySection() {
   return (
     <section
       id="journey"
-      className="relative overflow-hidden border-t border-white/10 bg-[#121010] py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/10 bg-[#121010] py-16 sm:py-24 lg:py-32"
     >
       <ArchitecturalGridOverlay className="opacity-25" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-1/4 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(232,78,36,0.13)_0%,transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute -left-24 bottom-1/4 h-[300px] w-[300px] rounded-full sm:h-[380px] sm:w-[380px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(232,78,36,0.14) 0%, transparent 70%)",
+        }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28 space-y-6">
               <SectionHeader
@@ -111,28 +115,28 @@ export function JourneySection() {
 
           <div
             ref={containerRef}
-            className="relative pl-8 sm:pl-12 lg:col-span-7"
+            className="relative pl-7 sm:pl-12 lg:col-span-7"
           >
             <div
               aria-hidden="true"
-              className="absolute bottom-2 left-3 top-2 w-[2px] bg-white/10 sm:left-4"
+              className="absolute bottom-2 left-2.5 top-2 w-[2px] bg-white/10 sm:left-4"
             />
             <div
               ref={spineRef}
               aria-hidden="true"
               style={{ transformOrigin: "top center" }}
-              className="absolute bottom-2 left-3 top-2 w-[2px] bg-gradient-to-b from-[#FF6B3D] via-[#E84E24] to-white shadow-[0_0_16px_rgba(232,78,36,0.75)] sm:left-4"
+              className="absolute bottom-2 left-2.5 top-2 w-[2px] bg-gradient-to-b from-[#FF6B3D] via-[#E84E24] to-white shadow-[0_0_16px_rgba(232,78,36,0.75)] sm:left-4"
             />
             {!prefersReducedMotion && (
               <span
                 ref={travelerOrbRef}
                 aria-hidden="true"
                 style={{ top: "0%" }}
-                className="pointer-events-none absolute left-[8.5px] z-10 h-3 w-3 -translate-y-1/2 rounded-full border border-white bg-[#FF6B3D] shadow-[0_0_18px_rgba(255,107,61,1)] sm:left-[12.5px]"
+                className="pointer-events-none absolute left-[5px] z-10 h-3 w-3 -translate-y-1/2 rounded-full border border-white bg-[#FF6B3D] shadow-[0_0_18px_rgba(255,107,61,1)] sm:left-[11px]"
               />
             )}
 
-            <div className="space-y-6">
+            <div className="space-y-5 sm:space-y-6">
               {JOURNEY_MILESTONES.map((milestone) => (
                 <div
                   key={milestone.step}
@@ -140,7 +144,7 @@ export function JourneySection() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[27px] top-7 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#FF6B3D] bg-[#0A0909] transition-transform duration-300 group-hover:scale-125 group-hover:border-white sm:-left-[39px]"
+                    className="absolute -left-[25px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#FF6B3D] bg-[#0A0909] transition-transform duration-300 group-hover:scale-125 group-hover:border-white sm:-left-[39px] sm:top-7"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B3D]" />
                   </span>
@@ -148,7 +152,7 @@ export function JourneySection() {
                   <SpotlightCard
                     enableTilt
                     spotlightColor="rgba(255, 107, 61, 0.16)"
-                    className="border border-white/10 bg-[#0A0909] p-6 shadow-[0_16px_45px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-[#FF6B3D]/60 hover:bg-[#161312] sm:p-7"
+                    className="border border-white/10 bg-[#0A0909] p-5 shadow-[0_16px_45px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-[#FF6B3D]/60 hover:bg-[#161312] sm:p-7"
                   >
                     <div className="relative z-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                       <div>

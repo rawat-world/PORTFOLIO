@@ -116,7 +116,7 @@ export function SectionHeader({
           }`}
         />
         <span
-          className={`font-mono text-[11px] uppercase tracking-[0.26em] ${
+          className={`font-mono text-[10px] uppercase tracking-[0.2em] sm:text-[11px] sm:tracking-[0.26em] ${
             isOrange ? "text-white/90" : "text-[#B2A8A1]"
           }`}
         >
@@ -125,7 +125,7 @@ export function SectionHeader({
       </div>
 
       <div
-        className={`header-accent-bar mb-4 h-[2px] w-24 origin-left ${
+        className={`header-accent-bar mb-4 h-[2px] w-20 origin-left sm:w-24 ${
           centered ? "mx-auto" : ""
         } ${
           isOrange
@@ -134,7 +134,7 @@ export function SectionHeader({
         }`}
       />
 
-      <h2 className="font-display text-[clamp(2.5rem,5.8vw,4.75rem)] font-bold uppercase leading-[0.94] tracking-[-0.02em] text-white">
+      <h2 className="font-display text-[clamp(1.95rem,7vw,4.75rem)] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-white sm:text-[clamp(2.5rem,5.8vw,4.75rem)] sm:leading-[0.94]">
         {leadingWords.map((word, wIdx) => (
           <span
             key={`lead-${wIdx}`}

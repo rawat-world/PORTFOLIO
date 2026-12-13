@@ -92,7 +92,7 @@ export function Navbar() {
             : "border-b border-transparent bg-transparent py-5"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a
             href="#home"
             onClick={(e) => {
@@ -107,7 +107,7 @@ export function Navbar() {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-8 md:flex lg:gap-11"
+            className="hidden items-center gap-6 md:flex lg:gap-10"
           >
             {PRIMARY_NAV.map((item) => {
               const isActive =
@@ -152,7 +152,7 @@ export function Navbar() {
                 drawerOpen ? "Close navigation drawer" : "Open full navigation menu"
               }
               aria-expanded={drawerOpen}
-              className="group flex h-10 w-10 flex-col items-end justify-center gap-1.5 rounded-sm px-1 text-white transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="group flex min-h-[44px] min-w-[44px] flex-col items-end justify-center gap-1.5 rounded-sm px-1 text-white transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               {drawerOpen ? (
                 <X className="h-5 w-5" />
@@ -175,7 +175,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -18 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0A0909]/98 px-6 pb-10 pt-24 backdrop-blur-2xl"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0A0909]/98 px-5 pb-8 pt-20 backdrop-blur-2xl sm:px-8 sm:pb-10 sm:pt-24"
             role="dialog"
             aria-modal="true"
             aria-label="Full Site Navigation"

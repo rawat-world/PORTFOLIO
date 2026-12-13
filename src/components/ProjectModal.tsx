@@ -36,7 +36,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#050404]/85 p-4 backdrop-blur-xl sm:p-6"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#050404]/85 p-3 backdrop-blur-xl sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
@@ -48,21 +48,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-white/15 bg-[#121010] shadow-[0_25px_90px_rgba(0,0,0,0.9)]"
+            className="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto border border-white/15 bg-[#121010] shadow-[0_25px_90px_rgba(0,0,0,0.9)]"
           >
-            <div className="relative h-56 w-full border-b border-white/10 sm:h-64">
+            <div className="relative h-48 w-full border-b border-white/10 sm:h-64">
               <ProjectPreviewArt variant={project.previewVariant} />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close project details"
-                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center border border-white/20 bg-[#0A0909]/90 text-white backdrop-blur-md transition-colors hover:border-[#FF6B3D] hover:bg-[#E84E24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D]"
+                className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center border border-white/20 bg-[#0A0909]/90 text-white backdrop-blur-md transition-colors hover:border-[#FF6B3D] hover:bg-[#E84E24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D] sm:right-4 sm:top-4"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="space-y-6 p-6 sm:p-8">
+            <div className="space-y-5 p-5 sm:space-y-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-xs text-[#FF6B3D]">
@@ -125,7 +125,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+              <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:pt-6">
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B2A8A1]/80">
                   {project.status === "CONCEPT ARCHITECTURE"
                     ? "CONCEPT SHOWCASE — NOT CLAIMED AS PUBLICLY DEPLOYED"

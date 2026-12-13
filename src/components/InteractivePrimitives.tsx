@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import {
   motion,
   useAnimationFrame,
@@ -12,6 +12,17 @@ import {
   useVelocity,
 } from "framer-motion";
 
+const emptySubscribe = () => () => {};
+
+function useFinePointer(): boolean {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () =>
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches,
+    () => false
+  );
+}
+
 interface MagneticWrapperProps {
   children: React.ReactNode;
   className?: string;
@@ -20,7 +31,7 @@ interface MagneticWrapperProps {
 
 /**
  * Subtle magnetic cursor-attraction wrapper for interactive controls.
- * Remains static on touch screens and when reduced motion is preferred.
+ * Remains zero-overhead on touch screens (mobile/tablet) and reduced motion.
  */
 export function MagneticWrapper({
   children,
@@ -28,11 +39,13 @@ export function MagneticWrapper({
   strength = 0.24,
 }: MagneticWrapperProps) {
   const prefersReducedMotion = useReducedMotion();
+  const finePointer = useFinePointer();
+  const enabled = finePointer && !prefersReducedMotion;
   const ref = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || e.pointerType !== "mouse" || !ref.current) {
+    if (!enabled || e.pointerType !== "mouse" || !ref.current) {
       return;
     }
     const rect = ref.current.getBoundingClientRect();
@@ -42,22 +55,28 @@ export function MagneticWrapper({
   };
 
   const handlePointerLeave = () => {
-    setOffset({ x: 0, y: 0 });
+    if (offset.x !== 0 || offset.y !== 0) {
+      setOffset({ x: 0, y: 0 });
+    }
   };
 
   return (
     <div
       ref={ref}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      style={{
-        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-        transition:
-          offset.x === 0 && offset.y === 0
-            ? "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)"
-            : "transform 0.12s ease-out",
-      }}
-      className={`inline-block will-change-transform ${className}`}
+      onPointerMove={enabled ? handlePointerMove : undefined}
+      onPointerLeave={enabled ? handlePointerLeave : undefined}
+      style={
+        enabled
+          ? {
+              transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+              transition:
+                offset.x === 0 && offset.y === 0
+                  ? "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)"
+                  : "transform 0.12s ease-out",
+            }
+          : undefined
+      }
+      className={`inline-block ${enabled ? "will-change-transform" : "active:scale-[0.98] transition-transform duration-150"} ${className}`}
     >
       {children}
     </div>
@@ -73,8 +92,8 @@ interface SpotlightCardProps {
 }
 
 /**
- * Pointer-tracked architectural surface with radial spotlight glow,
- * specular glass sheen, animated top beam, and optional 3D perspective tilt.
+ * Pointer-tracked architectural surface with radial spotlight glow on desktop,
+ * and zero heavy GPU layer retention + tactile press state on mobile & tablet touch devices.
  */
 export function SpotlightCard({
   children,
@@ -84,6 +103,8 @@ export function SpotlightCard({
   enableTilt = false,
 }: SpotlightCardProps) {
   const prefersReducedMotion = useReducedMotion();
+  const finePointer = useFinePointer();
+  const interactivePointer = finePointer && !prefersReducedMotion;
   const cardRef = useRef<HTMLDivElement>(null);
   const [spot, setSpot] = useState({
     x: 50,
@@ -94,7 +115,7 @@ export function SpotlightCard({
   });
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || e.pointerType !== "mouse" || !cardRef.current) {
+    if (!interactivePointer || e.pointerType !== "mouse" || !cardRef.current) {
       return;
     }
     const rect = cardRef.current.getBoundingClientRect();
@@ -113,17 +134,19 @@ export function SpotlightCard({
   };
 
   const handlePointerLeave = () => {
-    setSpot((prev) => ({ ...prev, rx: 0, ry: 0, active: false }));
+    if (spot.active || spot.rx !== 0 || spot.ry !== 0) {
+      setSpot((prev) => ({ ...prev, rx: 0, ry: 0, active: false }));
+    }
   };
 
   return (
     <div
       ref={cardRef}
-      data-cursor-label={cursorLabel}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
+      data-cursor-label={interactivePointer ? cursorLabel : undefined}
+      onPointerMove={interactivePointer ? handlePointerMove : undefined}
+      onPointerLeave={interactivePointer ? handlePointerLeave : undefined}
       style={
-        enableTilt && !prefersReducedMotion
+        interactivePointer && enableTilt
           ? {
               transform: `perspective(1000px) rotateX(${spot.rx}deg) rotateY(${spot.ry}deg)`,
               transition: spot.active
@@ -132,7 +155,11 @@ export function SpotlightCard({
             }
           : undefined
       }
-      className={`group relative overflow-hidden will-change-transform ${className}`}
+      className={`group relative overflow-hidden ${
+        interactivePointer
+          ? "will-change-transform"
+          : "active:scale-[0.99] transition-transform duration-150"
+      } ${className}`}
     >
       {/* Animated top energy line on hover */}
       <div
@@ -144,15 +171,17 @@ export function SpotlightCard({
         aria-hidden="true"
         className="pointer-events-none absolute bottom-1.5 right-1.5 z-20 h-2 w-2 border-b border-r border-white/0 transition-colors duration-300 group-hover:border-[#FF6235]"
       />
-      {/* Pointer-tracked radial glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-        style={{
-          opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(480px circle at ${spot.x}% ${spot.y}%, ${spotlightColor}, transparent 65%)`,
-        }}
-      />
+      {/* Pointer-tracked radial glow rendered only on mouse devices */}
+      {interactivePointer && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+          style={{
+            opacity: spot.active ? 1 : 0,
+            background: `radial-gradient(480px circle at ${spot.x}% ${spot.y}%, ${spotlightColor}, transparent 65%)`,
+          }}
+        />
+      )}
       {children}
     </div>
   );
@@ -171,24 +200,25 @@ export function ArchitecturalGridOverlay({
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >
-      <div className="mx-auto relative h-full w-full max-w-7xl px-5 sm:px-8">
-        <div className="absolute bottom-0 left-5 top-0 w-px bg-white/15 sm:left-8" />
+      <div className="mx-auto relative h-full w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="absolute bottom-0 left-4 top-0 w-px bg-white/15 sm:left-6 lg:left-8" />
+        <div className="absolute bottom-0 left-1/2 top-0 hidden w-px bg-white/12 sm:block md:hidden" />
         <div className="absolute bottom-0 left-1/3 top-0 hidden w-px bg-white/15 md:block" />
         <div className="absolute bottom-0 left-2/3 top-0 hidden w-px bg-white/15 md:block" />
-        <div className="absolute bottom-0 right-5 top-0 w-px bg-white/15 sm:right-8" />
+        <div className="absolute bottom-0 right-4 top-0 w-px bg-white/15 sm:right-6 lg:right-8" />
 
-        <div className="absolute left-0 right-0 top-20 h-px bg-white/18 sm:top-22" />
+        <div className="absolute left-0 right-0 top-16 h-px bg-white/15 sm:top-20" />
         <div className="absolute bottom-28 left-0 right-0 hidden h-px bg-white/15 sm:block" />
 
         {[
-          "left-5 top-20 sm:left-8 sm:top-22",
-          "left-1/3 top-20 hidden md:block sm:top-22",
-          "left-2/3 top-20 hidden md:block sm:top-22",
-          "right-5 top-20 sm:right-8 sm:top-22",
-          "left-5 bottom-28 hidden sm:block sm:left-8",
+          "left-4 top-16 sm:left-6 sm:top-20 lg:left-8",
+          "left-1/3 top-20 hidden md:block",
+          "left-2/3 top-20 hidden md:block",
+          "right-4 top-16 sm:right-6 sm:top-20 lg:right-8",
+          "left-4 bottom-28 hidden sm:block sm:left-6 lg:left-8",
           "left-1/3 bottom-28 hidden md:block",
           "left-2/3 bottom-28 hidden md:block",
-          "right-5 bottom-28 hidden sm:block sm:right-8",
+          "right-4 bottom-28 hidden sm:block sm:right-6 lg:right-8",
         ].map((pos, idx) => (
           <span
             key={idx}
@@ -263,12 +293,12 @@ export function KineticMarquee({
 
       <motion.div
         style={prefersReducedMotion ? undefined : { x: xPercent }}
-        className="flex w-max items-center gap-10 whitespace-nowrap will-change-transform"
+        className="flex w-max items-center gap-7 whitespace-nowrap will-change-transform sm:gap-10"
       >
         {[...items, ...items, ...items, ...items].map((label, idx) => (
           <span
             key={`${label}-${idx}`}
-            className={`inline-flex items-center gap-10 font-mono text-[11px] uppercase tracking-[0.28em] ${
+            className={`inline-flex items-center gap-7 font-mono text-[10px] uppercase tracking-[0.22em] sm:gap-10 sm:text-[11px] sm:tracking-[0.28em] ${
               isVermilion ? "font-semibold text-white" : "text-[#B2A8A1]"
             }`}
           >

@@ -15,7 +15,7 @@ export function Preloader() {
     if (prefersReducedMotion) return;
 
     const start = performance.now();
-    const duration = 950;
+    const duration = 720;
     let rafId = 0;
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
@@ -28,7 +28,7 @@ export function Preloader() {
       if (ratio < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
-        timeoutId = setTimeout(() => setDismissed(true), 180);
+        timeoutId = setTimeout(() => setDismissed(true), 140);
       }
     };
 
@@ -55,7 +55,13 @@ export function Preloader() {
           aria-hidden="true"
         >
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D94318]/22 blur-[120px]" />
+            <div
+              className="absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[420px] sm:w-[420px]"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(217,67,24,0.24) 0%, transparent 70%)",
+              }}
+            />
           </div>
           <ArchitecturalGridOverlay className="opacity-35" />
 

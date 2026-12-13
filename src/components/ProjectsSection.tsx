@@ -71,13 +71,20 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative overflow-hidden border-t border-white/10 bg-[#0A0909] py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/10 bg-[#0A0909] py-16 sm:py-24 lg:py-32"
     >
       <ArchitecturalGridOverlay className="opacity-25" />
-      <div className="pointer-events-none absolute -left-24 top-1/3 h-[420px] w-[420px] rounded-full bg-[#E84E24]/12 blur-[150px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-1/3 h-[340px] w-[340px] rounded-full sm:h-[420px] sm:w-[420px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(232,78,36,0.14) 0%, transparent 70%)",
+        }}
+      />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-8">
           <SectionHeader
             index="03"
             eyebrow="SELECTED WORK & CONCEPTS"
@@ -106,7 +113,7 @@ export function ProjectsSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`relative border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D] ${
+                  className={`relative min-h-[44px] border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D] sm:tracking-[0.2em] ${
                     active
                       ? "border-[#E84E24]/70 text-white"
                       : "border-white/10 bg-[#121010]/70 text-[#B2A8A1] hover:border-white/25 hover:text-white"
@@ -129,7 +136,7 @@ export function ProjectsSection() {
         <div
           ref={bentoGridRef}
           key={filter}
-          className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12"
+          className="mt-10 grid grid-cols-1 gap-5 sm:mt-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-6"
         >
           {filteredProjects.map((project, idx) => {
             const spanClass =
@@ -157,11 +164,11 @@ export function ProjectsSection() {
                   <div className="relative z-10">
                     <div
                       className={`relative w-full overflow-hidden border-b border-white/10 ${
-                        isWidescreenHighlight ? "h-60 sm:h-68" : "h-52 sm:h-56"
+                        isWidescreenHighlight ? "h-56 sm:h-68" : "h-48 sm:h-56"
                       }`}
                     >
                       <ProjectPreviewArt variant={project.previewVariant} />
-                      <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2.5 border border-white/15 bg-[#0A0909]/90 px-3 py-1 backdrop-blur-md">
+                      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 border border-white/15 bg-[#0A0909]/90 px-2.5 py-1 backdrop-blur-md sm:left-4 sm:top-4 sm:gap-2.5 sm:px-3">
                         <span className="font-mono text-[10px] font-semibold text-[#FF6B3D]">
                           {project.number}
                         </span>
@@ -174,18 +181,18 @@ export function ProjectsSection() {
                       </div>
                     </div>
 
-                    <div className="p-6 sm:p-7">
+                    <div className="p-5 sm:p-7">
                       <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF6B3D]">
                         {project.category}
                       </p>
-                      <h3 className="mt-2 font-heading text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-[#FF6B3D]">
+                      <h3 className="mt-2 font-heading text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[#FF6B3D] sm:text-2xl">
                         {project.title}
                       </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#B2A8A1] sm:text-base">
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#B2A8A1] sm:mt-3 sm:text-base">
                         {project.shortDescription}
                       </p>
 
-                      <div className="mt-5 flex flex-wrap gap-1.5">
+                      <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5">
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
@@ -198,12 +205,12 @@ export function ProjectsSection() {
                     </div>
                   </div>
 
-                  <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/10 bg-[#0E0D0D]/95 px-6 py-4 sm:px-7">
+                  <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/10 bg-[#0E0D0D]/95 px-5 py-3.5 sm:px-7 sm:py-4">
                     <MagneticWrapper strength={0.18}>
                       <button
                         type="button"
                         onClick={() => setActiveProject(project)}
-                        className="group/btn inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:text-[#FF6B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D]"
+                        className="group/btn inline-flex min-h-[40px] items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:text-[#FF6B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D]"
                       >
                         <span>VIEW PROJECT</span>
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />

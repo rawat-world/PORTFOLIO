@@ -103,15 +103,19 @@ export function SocialSection() {
   return (
     <section
       id="social"
-      className="relative overflow-hidden border-t border-white/10 bg-[#121010] py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/10 bg-[#121010] py-16 sm:py-24 lg:py-32"
     >
       <ArchitecturalGridOverlay className="opacity-25" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[620px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(232,78,36,0.12)_0%,transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-0 h-[320px] w-[520px] -translate-x-1/2 rounded-full sm:h-[360px] sm:w-[620px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(232,78,36,0.14) 0%, transparent 70%)",
+        }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="06"
           eyebrow="DIGITAL PRESENCE"
@@ -123,7 +127,7 @@ export function SocialSection() {
 
         <div
           ref={gridRef}
-          className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
         >
           {cards.map((card) => {
             const Icon = card.icon;
@@ -139,7 +143,7 @@ export function SocialSection() {
                   enableTilt
                   cursorLabel="OPEN"
                   spotlightColor="rgba(255, 107, 61, 0.18)"
-                  className="flex h-full flex-col justify-between border border-white/10 bg-[#0A0909] p-6 shadow-[0_18px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6B3D]/65 hover:bg-[#161312]"
+                  className="flex h-full flex-col justify-between border border-white/10 bg-[#0A0909] p-5 shadow-[0_18px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6B3D]/65 hover:bg-[#161312] sm:p-6"
                 >
                   <div className="relative z-10">
                     <div className="flex items-center justify-between">

@@ -172,12 +172,19 @@ export function ContactSection() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/10 bg-[#0A0909] py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/10 bg-[#0A0909] py-16 sm:py-24 lg:py-32"
     >
       <ArchitecturalGridOverlay className="opacity-25" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-[#E84E24]/14 blur-[150px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 h-[340px] w-[340px] -translate-x-1/2 rounded-full sm:h-[420px] sm:w-[420px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(232,78,36,0.14) 0%, transparent 70%)",
+        }}
+      />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="07"
           eyebrow="DIRECT COLLABORATION"
@@ -186,15 +193,15 @@ export function ContactSection() {
           description="Have a project, collaboration idea, or something interesting to discuss? Let's connect."
         />
 
-        <div className="contact-grid-wrap mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Direct Channels Column */}
-          <div className="space-y-4 lg:col-span-5">
-            <div className="contact-stagger-item">
+        <div className="contact-grid-wrap mt-10 grid grid-cols-1 gap-6 sm:mt-14 lg:grid-cols-12 lg:gap-8">
+          {/* Direct Channels Column — 2-col grid on tablet, vertical stack on phone & desktop */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            <div className="contact-stagger-item sm:col-span-2 lg:col-span-1">
               <SpotlightCard
                 spotlightColor="rgba(255, 107, 61, 0.18)"
-                className="border border-white/10 bg-[#121010] p-6"
+                className="border border-white/10 bg-[#121010] p-5 sm:p-6"
               >
-                <div className="relative z-10 flex items-center justify-between">
+                <div className="relative z-10 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[#FF6B3D]">
                     <Mail className="h-3.5 w-3.5" />
                     DIRECT EMAIL
@@ -202,7 +209,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex items-center gap-1.5 border border-white/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B2A8A1] transition-colors hover:border-[#FF6B3D] hover:text-white"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B2A8A1] transition-colors hover:border-[#FF6B3D] hover:text-white"
                   >
                     {copiedEmail ? (
                       <>
@@ -220,7 +227,7 @@ export function ContactSection() {
 
                 <a
                   href={`mailto:${SITE_CONFIG.contactEmail}`}
-                  className="relative z-10 mt-3 block break-all font-heading text-lg font-semibold text-white transition-colors hover:text-[#FF6B3D]"
+                  className="relative z-10 mt-3 block break-all font-heading text-base font-semibold text-white transition-colors hover:text-[#FF6B3D] sm:text-lg"
                 >
                   {SITE_CONFIG.contactEmail}
                 </a>
@@ -231,13 +238,13 @@ export function ContactSection() {
               href={SITE_CONFIG.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-stagger-item group flex items-center justify-between border border-white/10 bg-[#121010] p-6 transition-all duration-300 hover:border-[#FF6B3D]/65 hover:bg-[#171413]"
+              className="contact-stagger-item group flex items-center justify-between border border-white/10 bg-[#121010] p-5 transition-all duration-300 hover:border-[#FF6B3D]/65 hover:bg-[#171413] sm:p-6"
             >
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#B2A8A1]">
                   INSTAGRAM
                 </p>
-                <p className="mt-1 font-heading text-lg font-semibold text-white transition-colors group-hover:text-[#FF6B3D]">
+                <p className="mt-1 font-heading text-base font-semibold text-white transition-colors group-hover:text-[#FF6B3D] sm:text-lg">
                   {SITE_CONFIG.instagram.handle}
                 </p>
               </div>
@@ -250,13 +257,13 @@ export function ContactSection() {
                 href={ch.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-stagger-item group flex items-center justify-between border border-white/10 bg-[#121010] p-6 transition-all duration-300 hover:border-[#FF6B3D]/65 hover:bg-[#171413]"
+                className="contact-stagger-item group flex items-center justify-between border border-white/10 bg-[#121010] p-5 transition-all duration-300 hover:border-[#FF6B3D]/65 hover:bg-[#171413] sm:p-6"
               >
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#B2A8A1]">
                     YOUTUBE CHANNEL 0{idx + 1}
                   </p>
-                  <p className="mt-1 font-heading text-lg font-semibold text-white transition-colors group-hover:text-[#FF6B3D]">
+                  <p className="mt-1 font-heading text-base font-semibold text-white transition-colors group-hover:text-[#FF6B3D] sm:text-lg">
                     {ch.name}
                   </p>
                   <p className="font-mono text-[11px] text-[#B2A8A1]/85">
@@ -269,9 +276,9 @@ export function ContactSection() {
           </div>
 
           {/* Contact Form Column */}
-          <div className="contact-stagger-item border border-white/10 bg-[#121010] p-6 sm:p-8 lg:col-span-7">
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="contact-stagger-item border border-white/10 bg-[#121010] p-5 sm:p-8 lg:col-span-7">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -290,7 +297,7 @@ export function ContactSection() {
                       if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
                     }}
                     placeholder="Your name"
-                    className="w-full border border-white/15 bg-[#080707] px-4 py-3 text-sm text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none"
+                    className="min-h-[46px] w-full border border-white/15 bg-[#080707] px-4 py-3 text-base text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none sm:text-sm"
                   />
                   {errors.name && (
                     <p className="mt-1.5 font-mono text-[11px] text-[#FF6B3D]">
@@ -317,7 +324,7 @@ export function ContactSection() {
                       if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
                     }}
                     placeholder="you@example.com"
-                    className="w-full border border-white/15 bg-[#080707] px-4 py-3 text-sm text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none"
+                    className="min-h-[46px] w-full border border-white/15 bg-[#080707] px-4 py-3 text-base text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none sm:text-sm"
                   />
                   {errors.email && (
                     <p className="mt-1.5 font-mono text-[11px] text-[#FF6B3D]">
@@ -345,7 +352,7 @@ export function ContactSection() {
                     if (errors.subject) setErrors((p) => ({ ...p, subject: undefined }));
                   }}
                   placeholder="Project idea, collaboration, or inquiry"
-                  className="w-full border border-white/15 bg-[#080707] px-4 py-3 text-sm text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none"
+                  className="min-h-[46px] w-full border border-white/15 bg-[#080707] px-4 py-3 text-base text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none sm:text-sm"
                 />
                 {errors.subject && (
                   <p className="mt-1.5 font-mono text-[11px] text-[#FF6B3D]">
@@ -372,7 +379,7 @@ export function ContactSection() {
                     if (errors.message) setErrors((p) => ({ ...p, message: undefined }));
                   }}
                   placeholder="Tell me about what you'd like to build or discuss..."
-                  className="w-full resize-y border border-white/15 bg-[#080707] px-4 py-3 text-sm text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none"
+                  className="w-full resize-y border border-white/15 bg-[#080707] px-4 py-3 text-base text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none sm:text-sm"
                 />
                 {errors.message && (
                   <p className="mt-1.5 font-mono text-[11px] text-[#FF6B3D]">
@@ -438,16 +445,16 @@ export function ContactSection() {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <div className="flex flex-col items-stretch justify-between gap-4 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B2A8A1]/70">
                   VALIDATED CLIENT + SERVER SUBMISSION
                 </span>
 
-                <MagneticWrapper strength={0.2}>
+                <MagneticWrapper strength={0.2} className="w-full sm:w-auto">
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="group inline-flex items-center gap-3 bg-gradient-to-r from-[#C93B14] to-[#E84E24] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-white transition-all duration-300 hover:from-white hover:to-white hover:text-[#0A0909] hover:shadow-[0_0_32px_rgba(232,78,36,0.45)] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D]"
+                    className="group inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-gradient-to-r from-[#C93B14] to-[#E84E24] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-white transition-all duration-300 hover:from-white hover:to-white hover:text-[#0A0909] hover:shadow-[0_0_32px_rgba(232,78,36,0.45)] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D] sm:w-auto"
                   >
                     <span>{submitting ? "SENDING..." : "SEND MESSAGE"}</span>
                     <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
