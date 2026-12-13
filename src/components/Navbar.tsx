@@ -88,7 +88,7 @@ export function Navbar() {
       <header
         className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "border-b border-white/15 bg-[#260803]/90 py-3.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.4)]"
+            ? "border-b border-white/10 bg-[#0A0909]/88 py-3.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
             : "border-b border-transparent bg-transparent py-5"
         }`}
       >
@@ -105,7 +105,6 @@ export function Navbar() {
             <BrandMark />
           </a>
 
-          {/* Reference-matched transparent horizontal navigation */}
           <nav
             aria-label="Primary Navigation"
             className="hidden items-center gap-8 md:flex lg:gap-11"
@@ -126,7 +125,7 @@ export function Navbar() {
                   className={`group relative py-1 font-sans text-xs font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                     isActive
                       ? "text-white"
-                      : "text-[#F5E8DF]/85 hover:text-white"
+                      : "text-white/80 hover:text-white"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -136,16 +135,15 @@ export function Navbar() {
                     </sup>
                   )}
                   <span
-                    className={`absolute -bottom-0.5 left-0 h-[1.5px] bg-white transition-all duration-300 ${
-                      isActive ? "w-full" : "w-0 group-hover:w-full"
-                    }`}
+                    className={`absolute -bottom-0.5 left-0 h-[1.5px] transition-all duration-300 ${
+                      scrolled ? "bg-[#FF6B3D]" : "bg-white"
+                    } ${isActive ? "w-full" : "w-0 group-hover:w-full"}`}
                   />
                 </a>
               );
             })}
           </nav>
 
-          {/* Reference-style minimal two-line animated menu trigger */}
           <MagneticWrapper strength={0.22}>
             <button
               type="button"
@@ -169,7 +167,6 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Full-screen Deep Burgundy Editorial Navigation Drawer */}
       <AnimatePresence>
         {drawerOpen && (
           <motion.div
@@ -178,7 +175,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -18 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-gradient-to-br from-[#260803] via-[#1B0502] to-[#D94318]/45 px-6 pb-10 pt-24 backdrop-blur-2xl"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0A0909]/98 px-6 pb-10 pt-24 backdrop-blur-2xl"
             role="dialog"
             aria-modal="true"
             aria-label="Full Site Navigation"
@@ -200,39 +197,39 @@ export function Navbar() {
                         e.preventDefault();
                         scrollToSection(item.id);
                       }}
-                      className={`group flex items-center justify-between border-b border-white/12 py-3 font-display text-2xl font-bold uppercase tracking-tight transition-colors sm:text-3xl ${
+                      className={`group flex items-center justify-between border-b border-white/10 py-3 font-display text-2xl font-bold uppercase tracking-tight transition-colors sm:text-3xl ${
                         isActive
-                          ? "text-[#FF6235]"
-                          : "text-white hover:text-[#FF6235]"
+                          ? "text-[#FF6B3D]"
+                          : "text-white hover:text-[#FF6B3D]"
                       }`}
                     >
                       <span className="flex items-center gap-4">
-                        <span className="font-mono text-xs text-[#F5E8DF]/55">
+                        <span className="font-mono text-xs text-[#B2A8A1]/65">
                           0{index + 1}
                         </span>
                         {item.label}
                       </span>
-                      <ArrowUpRight className="h-5 w-5 text-[#F5E8DF]/55 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                      <ArrowUpRight className="h-5 w-5 text-[#B2A8A1]/65 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                     </motion.a>
                   );
                 })}
               </nav>
 
-              <div className="flex flex-col justify-end space-y-6 border-t border-white/12 pt-6 md:col-span-5 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+              <div className="flex flex-col justify-end space-y-6 border-t border-white/10 pt-6 md:col-span-5 md:border-l md:border-t-0 md:pl-10 md:pt-0">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#FF6235]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#FF6B3D]">
                     DIRECT CONTACT
                   </p>
                   <a
                     href={`mailto:${SITE_CONFIG.contactEmail}`}
-                    className="mt-2 block break-all font-heading text-lg font-semibold text-white hover:text-[#F5E8DF]"
+                    className="mt-2 block break-all font-heading text-lg font-semibold text-white hover:text-[#FF6B3D]"
                   >
                     {SITE_CONFIG.contactEmail}
                   </a>
                 </div>
 
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#FF6235]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#FF6B3D]">
                     CHANNELS &amp; PROFILES
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2.5">
@@ -240,7 +237,7 @@ export function Navbar() {
                       href={SITE_CONFIG.instagram.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="border border-white/20 bg-white/[0.04] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F5E8DF] transition-colors hover:border-white hover:text-white"
+                      className="border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F3EAE3] transition-colors hover:border-[#FF6B3D] hover:text-white"
                     >
                       Instagram {SITE_CONFIG.instagram.handle}
                     </a>
@@ -250,7 +247,7 @@ export function Navbar() {
                         href={ch.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border border-white/20 bg-white/[0.04] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F5E8DF] transition-colors hover:border-white hover:text-white"
+                        className="border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F3EAE3] transition-colors hover:border-[#FF6B3D] hover:text-white"
                       >
                         {ch.name}
                       </a>
@@ -258,7 +255,7 @@ export function Navbar() {
                   </div>
                 </div>
 
-                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F5E8DF]/55">
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#B2A8A1]">
                   ©2026 RAWAT — {SITE_CONFIG.tagline}
                 </p>
               </div>

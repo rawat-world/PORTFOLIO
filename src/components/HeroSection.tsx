@@ -23,6 +23,7 @@ interface NavigatorWithConnection extends Navigator {
 }
 
 const TOTAL_FRAMES = 240;
+const RAWAT_LETTERS = "RAWAT".split("");
 const subscribeNothing = () => () => {};
 
 function useClientDeliveryProfile(): "desktop" | "mobile" | "poster-only" {
@@ -49,20 +50,18 @@ export function HeroSection() {
   const videoWrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Reference-inspired layered motion refs
-  const bgWatermarkRef = useRef<HTMLParagraphElement>(null);
+  const bgWatermarkRef = useRef<HTMLDivElement>(null);
   const introTextRef = useRef<HTMLDivElement>(null);
   const midBeatRef = useRef<HTMLDivElement>(null);
   const fgTitleRef = useRef<HTMLDivElement>(null);
+  const fgWordmarkRef = useRef<HTMLHeadingElement>(null);
   const floatingProjectRef = useRef<HTMLDivElement>(null);
   const floatingProfileRef = useRef<HTMLDivElement>(null);
 
-  // Direct DOM refs for telemetry HUD (zero React re-renders per scroll tick)
   const scrubProgressBarRef = useRef<HTMLDivElement>(null);
   const scrubPercentRef = useRef<HTMLSpanElement>(null);
   const scrubFrameRef = useRef<HTMLSpanElement>(null);
 
-  // Scroll scrubbing engine refs
   const targetProgressRef = useRef(0);
   const smoothedTimeRef = useRef(0);
   const lastSeekWrittenRef = useRef(-1);
@@ -82,7 +81,6 @@ export function HeroSection() {
       ? "/media/rawat-hero-mobile.mp4"
       : "/media/rawat-hero.mp4";
 
-  // Ensure video NEVER autoplays, stays paused on frame 1 at load, and prepares seeking
   useEffect(() => {
     const videoEl = videoRef.current;
     if (!videoEl || posterFallbackOnly) return;
@@ -120,7 +118,6 @@ export function HeroSection() {
     };
   }, [videoSrc, posterFallbackOnly]);
 
-  // GSAP ScrollTrigger + requestAnimationFrame true frame-by-frame video scrubbing
   useEffect(() => {
     if (posterFallbackOnly || !sectionRef.current) return;
 
@@ -239,7 +236,6 @@ export function HeroSection() {
         },
       });
 
-      // Subtle cinematic parallax on portrait video & giant background watermark
       if (videoWrapRef.current) {
         tl.to(
           videoWrapRef.current,
@@ -250,7 +246,14 @@ export function HeroSection() {
       if (bgWatermarkRef.current) {
         tl.to(
           bgWatermarkRef.current,
-          { yPercent: -10, scale: 1.04, ease: "none", duration: 1 },
+          { yPercent: -10, scale: 1.05, letterSpacing: "0.04em", ease: "none", duration: 1 },
+          0
+        );
+      }
+      if (fgWordmarkRef.current) {
+        tl.to(
+          fgWordmarkRef.current,
+          { letterSpacing: "0.02em", ease: "none", duration: 1 },
           0
         );
       }
@@ -269,7 +272,6 @@ export function HeroSection() {
         );
       }
 
-      // Synchronized left intro copy beat -> mid scroll creative statement
       if (introTextRef.current) {
         tl.to(
           introTextRef.current,
@@ -291,7 +293,7 @@ export function HeroSection() {
       if (fgTitleRef.current) {
         tl.to(
           fgTitleRef.current,
-          { y: -12, ease: "none", duration: 1 },
+          { y: -10, ease: "none", duration: 1 },
           0
         );
       }
@@ -322,9 +324,9 @@ export function HeroSection() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex h-[100svh] min-h-[660px] w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#D94318] via-[#F05225] to-[#B6320E] pt-20 pb-6 sm:pt-24 sm:pb-8"
+      className="relative flex h-[100svh] min-h-[660px] w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#C93B14] via-[#DF4B20] to-[#9E2A0B] pt-20 pb-6 sm:pt-24 sm:pb-8"
     >
-      {/* 1. RICH BURNT-ORANGE STUDIO DEPTH + OVERSIZED BACKGROUND NAME */}
+      {/* 1. STUDIO BURNT-ORANGE DEPTH + ANIMATED OVERSIZED BACKGROUND RAWAT */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
@@ -333,22 +335,50 @@ export function HeroSection() {
           className="absolute left-1/2 top-[44%] h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-75 blur-[95px] sm:h-[760px] sm:w-[760px]"
           style={{
             background:
-              "radial-gradient(circle, #FF6235 0%, #F05225 45%, transparent 72%)",
+              "radial-gradient(circle, #FF6B3D 0%, #E84E24 45%, transparent 72%)",
           }}
         />
 
-        {/* Oversized Background RAWAT Typography Behind Portrait */}
-        <div className="absolute inset-x-0 top-[9%] flex justify-center sm:top-[7%]">
-          <p
-            ref={bgWatermarkRef}
-            className="font-display text-[clamp(6.8rem,25vw,23rem)] font-bold uppercase leading-[0.82] tracking-[-0.04em] text-white/[0.15] select-none"
-          >
-            RAWAT
+        {/* Animated individual oversized background RAWAT letters */}
+        <div
+          ref={bgWatermarkRef}
+          className="absolute inset-x-0 top-[9%] flex justify-center sm:top-[7%]"
+        >
+          <p className="flex font-display text-[clamp(6.6rem,24.5vw,22.5rem)] font-bold uppercase leading-[0.82] tracking-[-0.04em] text-white/[0.14] select-none">
+            {RAWAT_LETTERS.map((char, idx) => (
+              <motion.span
+                key={idx}
+                initial={{ y: 24, opacity: 0 }}
+                animate={
+                  prefersReducedMotion
+                    ? { y: 0, opacity: 1 }
+                    : {
+                        y: [0, idx % 2 === 0 ? -8 : 8, 0],
+                        opacity: 1,
+                      }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0.5 }
+                    : {
+                        y: {
+                          duration: 5.5 + idx * 0.4,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        },
+                        opacity: { duration: 0.7, delay: idx * 0.08 },
+                      }
+                }
+                className="inline-block"
+              >
+                {char}
+              </motion.span>
+            ))}
           </p>
         </div>
       </div>
 
-      {/* 2. CENTRAL INTEGRATED SCROLL-CONTROLLED PORTRAIT VIDEO (NO AUTOPLAY / NO LOOP) */}
+      {/* 2. CENTRAL SCROLL-CONTROLLED VIDEO (NO AUTOPLAY / NO LOOP) */}
       <div
         ref={videoWrapRef}
         className="pointer-events-none absolute inset-0 z-[1] flex items-end justify-center overflow-hidden will-change-transform"
@@ -379,19 +409,18 @@ export function HeroSection() {
             />
           )}
 
-          {/* Seamless burnt-orange/vermilion studio radial blend so video integrates cleanly into orange canvas without box edges */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 46% 68% at 50% 48%, rgba(217,67,24,0.12) 22%, rgba(217,67,24,0.72) 60%, rgba(196,52,14,0.96) 90%)",
+                "radial-gradient(ellipse 46% 68% at 50% 48%, rgba(201,59,20,0.12) 22%, rgba(201,59,20,0.72) 60%, rgba(168,44,11,0.96) 90%)",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(217,67,24,0.52) 0%, rgba(217,67,24,0.06) 24%, rgba(217,67,24,0.12) 64%, rgba(38,8,3,0.48) 100%)",
+                "linear-gradient(180deg, rgba(201,59,20,0.5) 0%, rgba(201,59,20,0.06) 24%, rgba(201,59,20,0.14) 64%, rgba(10,9,9,0.58) 100%)",
             }}
           />
           <div className="bg-noise absolute inset-0 opacity-30" />
@@ -403,10 +432,8 @@ export function HeroSection() {
 
       {/* 4. FOREGROUND EDITORIAL COMPOSITION */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 sm:px-8">
-        {/* Top/Middle Left Introductory Text + Scroll Beat */}
         <div className="my-auto grid grid-cols-1 items-center gap-8 md:grid-cols-12">
           <div className="relative min-h-[150px] md:col-span-5 lg:col-span-4">
-            {/* Initial load statement (Frame 1) */}
             <div ref={introTextRef}>
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
@@ -414,7 +441,7 @@ export function HeroSection() {
                 transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-4"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/85">
+                <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/90">
                   — INDEPENDENT CREATOR • DEVELOPER
                 </p>
                 <p className="max-w-xs text-xs font-medium uppercase leading-relaxed tracking-[0.06em] text-white sm:text-sm">
@@ -426,7 +453,7 @@ export function HeroSection() {
                     <button
                       type="button"
                       onClick={() => scrollTo("projects")}
-                      className="inline-flex items-center gap-2 border border-white bg-white px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#260803] transition-all hover:bg-[#260803] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      className="inline-flex items-center gap-2 border border-white bg-white px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0A0909] transition-all hover:bg-[#0A0909] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <span>EXPLORE MY WORK</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -436,13 +463,12 @@ export function HeroSection() {
               </motion.div>
             </div>
 
-            {/* Mid-scroll beat synchronized with video progress */}
             {!posterFallbackOnly && (
               <div
                 ref={midBeatRef}
                 className="pointer-events-none invisible absolute inset-0 flex flex-col justify-center opacity-0"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#F5E8DF]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#F3EAE3]">
                   — CREATIVE TECHNOLOGY &amp; AI
                 </p>
                 <p className="mt-2 max-w-xs text-sm font-semibold uppercase leading-relaxed tracking-[0.06em] text-white">
@@ -453,10 +479,9 @@ export function HeroSection() {
             )}
           </div>
 
-          {/* Center spacer left intentionally open for RAWAT's portrait */}
           <div className="hidden md:block md:col-span-3 lg:col-span-5" />
 
-          {/* Mid-Right Floating Project Preview Card (Exact Reference Style) */}
+          {/* Mid-Right White Floating Project Card */}
           <motion.div
             ref={floatingProjectRef}
             initial={{ opacity: 0, x: 24, y: 12 }}
@@ -464,81 +489,117 @@ export function HeroSection() {
             transition={{ duration: 0.72, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="hidden justify-end md:col-span-4 md:flex lg:col-span-3"
           >
-            <MagneticWrapper strength={0.14}>
-              <button
-                type="button"
-                onClick={() => scrollTo("projects")}
-                data-cursor-label="WORK"
-                className="group w-[215px] bg-white p-2 text-left shadow-[0_24px_60px_rgba(38,8,3,0.45)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:w-[235px]"
-              >
-                <div className="relative h-32 w-full overflow-hidden bg-[#260803]">
-                  <ProjectPreviewArt
-                    variant={flagshipProject.previewVariant}
-                    accentHex="#D94318"
-                  />
-                </div>
-                <div className="flex items-center justify-between pt-2.5 pb-1 px-1">
-                  <span className="inline-flex items-center gap-1.5 font-heading text-[11px] font-bold uppercase tracking-wider text-[#260803]">
-                    <Sparkles className="h-3 w-3 text-[#D94318]" />
-                    RAWAT AI
-                  </span>
-                  <span className="font-mono text-[10px] text-[#260803]/70">
-                    /Web &amp; AI
-                  </span>
-                </div>
-              </button>
-            </MagneticWrapper>
+            <div className={prefersReducedMotion ? "" : "animate-float-gentle"}>
+              <MagneticWrapper strength={0.14}>
+                <button
+                  type="button"
+                  onClick={() => scrollTo("projects")}
+                  data-cursor-label="WORK"
+                  className="group w-[215px] bg-white p-2 text-left shadow-[0_24px_60px_rgba(10,9,9,0.45)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:w-[235px]"
+                >
+                  <div className="relative h-32 w-full overflow-hidden bg-[#0A0909]">
+                    <ProjectPreviewArt variant={flagshipProject.previewVariant} />
+                  </div>
+                  <div className="flex items-center justify-between pt-2.5 pb-1 px-1">
+                    <span className="inline-flex items-center gap-1.5 font-heading text-[11px] font-bold uppercase tracking-wider text-[#0A0909]">
+                      <Sparkles
+                        className={`h-3 w-3 text-[#D94318] ${
+                          prefersReducedMotion ? "" : "animate-slow-spin"
+                        }`}
+                      />
+                      RAWAT AI
+                    </span>
+                    <span className="font-mono text-[10px] text-[#0A0909]/65">
+                      /Web &amp; AI
+                    </span>
+                  </div>
+                </button>
+              </MagneticWrapper>
+            </div>
           </motion.div>
         </div>
 
-        {/* Bottom Row: ©2026 + Colossal RAWAT Display Name + Scrub Telemetry + Floating Let's Talk Card */}
+        {/* Bottom Row: Signature Animated RAWAT Name + Telemetry + Let's Talk Widget */}
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          {/* Bottom-Left Copyright + Giant RAWAT Typography */}
           <div ref={fgTitleRef} className="space-y-1">
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.16 }}
               className="font-mono text-xs font-medium tracking-[0.12em] text-white"
             >
               ©2026
             </motion.p>
-            <div className="overflow-hidden">
-              <motion.h1
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="font-display text-[clamp(4.2rem,11.5vw,9.4rem)] font-bold uppercase leading-[0.82] tracking-[-0.04em] text-white"
+
+            {/* Signature Kinetic Split-Letter Interactive Shimmer RAWAT Name */}
+            <div className="overflow-hidden py-1">
+              <h1
+                ref={fgWordmarkRef}
+                aria-label="RAWAT"
+                data-cursor-label="RAWAT"
+                className="inline-flex font-display text-[clamp(4.2rem,11.5vw,9.4rem)] font-bold uppercase leading-[0.82] tracking-[-0.04em]"
               >
-                RAWAT
-              </motion.h1>
+                {RAWAT_LETTERS.map((char, idx) => (
+                  <motion.span
+                    key={idx}
+                    initial={{ y: "110%", opacity: 0, rotateX: -35 }}
+                    animate={{ y: "0%", opacity: 1, rotateX: 0 }}
+                    whileHover={
+                      prefersReducedMotion
+                        ? undefined
+                        : {
+                            y: -12,
+                            scale: 1.07,
+                            transition: {
+                              type: "spring",
+                              stiffness: 420,
+                              damping: 18,
+                            },
+                          }
+                    }
+                    transition={{
+                      duration: 0.78,
+                      delay: 0.18 + idx * 0.065,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="rawat-name-shimmer inline-block cursor-default will-change-transform drop-shadow-[0_12px_30px_rgba(10,9,9,0.35)]"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </h1>
             </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F5E8DF]/90">
+
+            <motion.p
+              initial={{ opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.52 }}
+              className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F3EAE3]"
+            >
               CREATIVE DEVELOPER &amp; DIGITAL CREATOR
-            </p>
+            </motion.p>
           </div>
 
-          {/* Bottom-Center Scroll Scrub Telemetry + Bottom-Right Dark Profile/Contact Card */}
           <div className="flex flex-wrap items-end justify-between gap-4 sm:justify-end">
             {!posterFallbackOnly && (
-              <div className="flex flex-col gap-1.5 border border-white/25 bg-[#260803]/85 px-3.5 py-2 backdrop-blur-md">
-                <div className="flex items-center justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.18em] text-[#F5E8DF]">
+              <div className="flex flex-col gap-1.5 border border-white/25 bg-[#0A0909]/85 px-3.5 py-2 backdrop-blur-md">
+                <div className="flex items-center justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.18em] text-[#F3EAE3]">
                   <span ref={scrubFrameRef}>FRAME 001 / {TOTAL_FRAMES}</span>
-                  <span ref={scrubPercentRef} className="tabular-nums text-white">
+                  <span ref={scrubPercentRef} className="tabular-nums text-[#FF6B3D]">
                     00%
                   </span>
                 </div>
-                <div className="h-[3px] w-32 overflow-hidden bg-white/20 sm:w-40">
+                <div className="h-[3px] w-32 overflow-hidden bg-white/15 sm:w-40">
                   <div
                     ref={scrubProgressBarRef}
                     style={{ transform: "scaleX(0)" }}
-                    className="h-full w-full origin-left bg-white"
+                    className="h-full w-full origin-left bg-gradient-to-r from-[#FF6B3D] to-white"
                   />
                 </div>
               </div>
             )}
 
-            {/* Reference-style Dark Profile / Let's Talk Floating Card */}
+            {/* Executive Obsidian Profile / Let's Talk Floating Card */}
             <motion.div
               ref={floatingProfileRef}
               initial={{ opacity: 0, y: 20 }}
@@ -550,9 +611,9 @@ export function HeroSection() {
                   type="button"
                   onClick={() => scrollTo("contact")}
                   data-cursor-label="TALK"
-                  className="group flex items-center gap-3.5 border border-white/20 bg-[#180502] p-2.5 text-left shadow-[0_24px_60px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:-translate-y-1 hover:border-white/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="group flex items-center gap-3.5 border border-white/20 bg-[#0A0909] p-2.5 text-left shadow-[0_24px_60px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:-translate-y-1 hover:border-[#FF6B3D]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  <div className="relative h-14 w-14 shrink-0 overflow-hidden bg-[#260803]">
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden bg-[#121010]">
                     <Image
                       src="/media/rawat-portrait.jpg"
                       alt="RAWAT contact avatar"
@@ -562,19 +623,27 @@ export function HeroSection() {
                     />
                   </div>
 
-                  <div className="min-w-[116px] pr-1">
-                    <p className="font-mono text-[10px] text-[#F5E8DF]/75">
+                  <div className="relative min-w-[120px] pr-1">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute right-0 top-0 font-mono text-[11px] leading-none text-[#FF6B3D] ${
+                        prefersReducedMotion ? "" : "animate-slow-spin"
+                      }`}
+                    >
+                      ✻
+                    </span>
+                    <p className="font-mono text-[10px] text-[#B2A8A1]">
                       Let&apos;s Talk
                     </p>
                     <p className="mt-0.5 font-heading text-sm font-bold text-white">
                       RAWAT
                     </p>
-                    <p className="font-sans text-[11px] font-medium text-[#FF6235]">
+                    <p className="font-sans text-[11px] font-medium text-[#FF6B3D]">
                       Creative Developer
                     </p>
                   </div>
 
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-white text-[#180502] transition-colors duration-300 group-hover:bg-[#FF6235] group-hover:text-white">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-white text-[#0A0909] transition-colors duration-300 group-hover:bg-[#E84E24] group-hover:text-white">
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </button>

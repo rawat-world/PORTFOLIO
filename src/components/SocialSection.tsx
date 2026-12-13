@@ -1,6 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { SITE_CONFIG, YOUTUBE_CHANNELS } from "@/data/portfolio";
 import {
@@ -14,7 +17,12 @@ import {
   YouTubeVectorIcon,
 } from "./SocialIcons";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function SocialSection() {
+  const prefersReducedMotion = useReducedMotion();
+  const gridRef = useRef<HTMLDivElement>(null);
+
   const cards = [
     {
       id: "instagram",
@@ -66,12 +74,42 @@ export function SocialSection() {
     });
   }
 
+  useEffect(() => {
+    if (prefersReducedMotion || !gridRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".social-platform-card",
+        { y: 28, opacity: 0, scale: 0.96 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.58,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 84%",
+            once: true,
+          },
+        }
+      );
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
+
   return (
     <section
       id="social"
-      className="relative border-t border-white/20 bg-gradient-to-br from-[#F05225] via-[#D94318] to-[#B7310D] py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/10 bg-[#121010] py-24 sm:py-32"
     >
-      <ArchitecturalGridOverlay className="opacity-55" />
+      <ArchitecturalGridOverlay className="opacity-25" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[620px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(232,78,36,0.12)_0%,transparent_70%)] blur-2xl"
+      />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
@@ -80,60 +118,54 @@ export function SocialSection() {
           headingLeading="CONNECT ACROSS"
           headingAccent="PLATFORMS."
           description="Follow my creative channels, gaming content, and digital experiments across official platforms."
-          tone="orange"
+          tone="dark"
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map((card, idx) => {
+        <div
+          ref={gridRef}
+          className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {cards.map((card) => {
             const Icon = card.icon;
             return (
-              <motion.a
+              <a
                 key={card.id}
                 href={card.href}
                 target={card.external ? "_blank" : undefined}
                 rel={card.external ? "noopener noreferrer" : undefined}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.5,
-                  delay: idx * 0.06,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{ y: -5 }}
-                className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="social-platform-card block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D]"
               >
                 <SpotlightCard
                   enableTilt
                   cursorLabel="OPEN"
-                  spotlightColor="rgba(255, 255, 255, 0.14)"
-                  className="flex h-full flex-col justify-between border border-white/20 bg-[#260803] p-6 shadow-[0_18px_50px_rgba(38,8,3,0.4)] transition-all duration-300 hover:border-white hover:bg-[#1B0502]"
+                  spotlightColor="rgba(255, 107, 61, 0.18)"
+                  className="flex h-full flex-col justify-between border border-white/10 bg-[#0A0909] p-6 shadow-[0_18px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6B3D]/65 hover:bg-[#161312]"
                 >
                   <div className="relative z-10">
                     <div className="flex items-center justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center border border-white/20 bg-[#D94318]/25 text-white transition-all duration-300 group-hover:scale-110 group-hover:border-white group-hover:bg-[#D94318]">
+                      <span className="flex h-12 w-12 items-center justify-center border border-white/15 bg-[#121010] text-[#FF6B3D] transition-all duration-300 group-hover:rotate-[-6deg] group-hover:scale-110 group-hover:border-[#FF6B3D] group-hover:bg-[#E84E24] group-hover:text-white">
                         <Icon className="h-5 w-5" />
                       </span>
 
-                      <ArrowUpRight className="h-5 w-5 text-[#F5E8DF]/60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                      <ArrowUpRight className="h-5 w-5 text-[#B2A8A1] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF6B3D]" />
                     </div>
 
-                    <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.24em] text-[#FF6235]">
+                    <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.24em] text-[#FF6B3D]">
                       {card.platform}
                     </p>
-                    <h3 className="mt-1.5 break-words font-heading text-lg font-bold text-white">
+                    <h3 className="mt-1.5 break-words font-heading text-lg font-bold text-white transition-colors group-hover:text-[#FF6B3D]">
                       {card.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#F5E8DF]/80">
+                    <p className="mt-2 text-sm leading-relaxed text-[#B2A8A1]">
                       {card.subtitle}
                     </p>
                   </div>
 
-                  <div className="relative z-10 mt-6 border-t border-white/15 pt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#F5E8DF]/70 transition-colors group-hover:text-white">
+                  <div className="relative z-10 mt-6 border-t border-white/10 pt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#B2A8A1] transition-colors group-hover:text-white">
                     {card.external ? "OPEN EXTERNAL LINK" : "SEND DIRECT EMAIL"}
                   </div>
                 </SpotlightCard>
-              </motion.a>
+              </a>
             );
           })}
         </div>

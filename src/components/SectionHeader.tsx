@@ -1,6 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface SectionHeaderProps {
   index: string;
@@ -21,71 +26,152 @@ export function SectionHeader({
   align = "left",
   tone = "dark",
 }: SectionHeaderProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
   const centered = align === "center";
   const isOrange = tone === "orange";
 
+  const leadingWords = headingLeading.split(" ");
+  const accentWords = headingAccent ? headingAccent.split(" ") : [];
+
+  useEffect(() => {
+    if (prefersReducedMotion || !rootRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const eyebrowEl = rootRef.current?.querySelector(".header-eyebrow");
+      const barEl = rootRef.current?.querySelector(".header-accent-bar");
+      const wordEls = rootRef.current?.querySelectorAll(".header-word");
+      const descEl = rootRef.current?.querySelector(".header-desc");
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: "top 86%",
+          once: true,
+        },
+      });
+
+      if (eyebrowEl) {
+        tl.fromTo(
+          eyebrowEl,
+          { x: -16, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+          0
+        );
+      }
+
+      if (barEl) {
+        tl.fromTo(
+          barEl,
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.65, ease: "power3.out" },
+          0.08
+        );
+      }
+
+      if (wordEls?.length) {
+        tl.fromTo(
+          wordEls,
+          { yPercent: 115, rotateZ: 2.5, opacity: 0 },
+          {
+            yPercent: 0,
+            rotateZ: 0,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.06,
+            ease: "power4.out",
+          },
+          0.1
+        );
+      }
+
+      if (descEl) {
+        tl.fromTo(
+          descEl,
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+          0.26
+        );
+      }
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
+
   return (
-    <div className={centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <motion.div
-        initial={{ opacity: 0, x: -12 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className={`mb-4 inline-flex items-center gap-3 ${
+    <div
+      ref={rootRef}
+      className={centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}
+    >
+      <div
+        className={`header-eyebrow mb-3 inline-flex items-center gap-3 ${
           centered ? "justify-center" : ""
         }`}
       >
         <span
           className={`h-2 w-2 ${
             isOrange
-              ? "bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]"
-              : "bg-[#FF6235] shadow-[0_0_12px_rgba(255,98,53,0.9)]"
+              ? "bg-white shadow-[0_0_10px_rgba(255,255,255,0.85)]"
+              : "bg-[#FF6B3D] shadow-[0_0_12px_rgba(255,107,61,0.9)]"
           }`}
         />
         <span
           className={`font-mono text-[11px] uppercase tracking-[0.26em] ${
-            isOrange ? "text-[#F5E8DF]" : "text-[#F5E8DF]/85"
+            isOrange ? "text-white/90" : "text-[#B2A8A1]"
           }`}
         >
           {index} — {eyebrow}
         </span>
-      </motion.div>
-
-      <div className="overflow-hidden">
-        <motion.h2
-          initial={{ y: "100%", opacity: 0 }}
-          whileInView={{ y: "0%", opacity: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display text-[clamp(2.5rem,5.8vw,4.75rem)] font-bold uppercase leading-[0.94] tracking-[-0.02em] text-white"
-        >
-          {headingLeading}{" "}
-          {headingAccent && (
-            <span
-              className={
-                isOrange
-                  ? "text-[#260803]"
-                  : "bg-gradient-to-r from-[#FF6235] via-[#F05225] to-[#F5E8DF] bg-clip-text text-transparent"
-              }
-            >
-              {headingAccent}
-            </span>
-          )}
-        </motion.h2>
       </div>
 
+      <div
+        className={`header-accent-bar mb-4 h-[2px] w-24 origin-left ${
+          centered ? "mx-auto" : ""
+        } ${
+          isOrange
+            ? "bg-gradient-to-r from-[#0A0909] via-white to-transparent"
+            : "bg-gradient-to-r from-[#FF6B3D] via-white/40 to-transparent"
+        }`}
+      />
+
+      <h2 className="font-display text-[clamp(2.5rem,5.8vw,4.75rem)] font-bold uppercase leading-[0.94] tracking-[-0.02em] text-white">
+        {leadingWords.map((word, wIdx) => (
+          <span
+            key={`lead-${wIdx}`}
+            className="mr-[0.24em] inline-block overflow-hidden align-bottom"
+          >
+            <span className="header-word inline-block will-change-transform">
+              {word}
+            </span>
+          </span>
+        ))}
+
+        {accentWords.map((word, wIdx) => (
+          <span
+            key={`acc-${wIdx}`}
+            className="mr-[0.24em] inline-block overflow-hidden align-bottom last:mr-0"
+          >
+            <span
+              className={`header-word inline-block will-change-transform ${
+                isOrange
+                  ? "text-[#0A0909]"
+                  : "bg-gradient-to-r from-[#FF6B3D] via-[#E84E24] to-[#F3EAE3] bg-clip-text text-transparent"
+              }`}
+            >
+              {word}
+            </span>
+          </span>
+        ))}
+      </h2>
+
       {description && (
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className={`mt-4 text-base leading-relaxed sm:text-lg ${
-            isOrange ? "text-white/90" : "text-[#F5E8DF]/85"
+        <p
+          className={`header-desc mt-4 text-base leading-relaxed sm:text-lg ${
+            isOrange ? "text-white/90" : "text-[#B2A8A1]"
           } ${centered ? "mx-auto max-w-2xl" : "max-w-2xl"}`}
         >
           {description}
-        </motion.p>
+        </p>
       )}
     </div>
   );

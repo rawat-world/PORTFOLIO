@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -34,7 +36,11 @@ type SubmitOutcome =
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function ContactSection() {
+  const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const [form, setForm] = useState<FormState>({
     name: "",
     email: "",
@@ -47,6 +53,31 @@ export function ContactSection() {
   const [submitting, setSubmitting] = useState(false);
   const [outcome, setOutcome] = useState<SubmitOutcome>({ kind: "idle" });
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".contact-stagger-item",
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".contact-grid-wrap",
+            start: "top 84%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
 
   const validateClient = (): boolean => {
     const nextErrors: Partial<Record<keyof FormState, string>> = {};
@@ -140,10 +171,11 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-white/15 bg-[#1B0502] py-24 sm:py-32"
+      ref={sectionRef}
+      className="relative overflow-hidden border-t border-white/10 bg-[#0A0909] py-24 sm:py-32"
     >
-      <ArchitecturalGridOverlay className="opacity-30" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-[#D94318]/20 blur-[150px]" />
+      <ArchitecturalGridOverlay className="opacity-25" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-[#E84E24]/14 blur-[150px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
@@ -154,63 +186,62 @@ export function ContactSection() {
           description="Have a project, collaboration idea, or something interesting to discuss? Let's connect."
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="contact-grid-wrap mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Direct Channels Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-4 lg:col-span-5"
-          >
-            <SpotlightCard className="border border-white/15 bg-[#260803] p-6">
-              <div className="relative z-10 flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[#FF6235]">
-                  <Mail className="h-3.5 w-3.5" />
-                  DIRECT EMAIL
-                </span>
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  className="inline-flex items-center gap-1.5 border border-white/20 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5E8DF] transition-colors hover:border-[#FF6235] hover:text-white"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="h-3 w-3 text-[#FF6235]" />
-                      <span>COPIED</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3 w-3" />
-                      <span>COPY</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <a
-                href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="relative z-10 mt-3 block break-all font-heading text-lg font-semibold text-white transition-colors hover:text-[#FF6235]"
+          <div className="space-y-4 lg:col-span-5">
+            <div className="contact-stagger-item">
+              <SpotlightCard
+                spotlightColor="rgba(255, 107, 61, 0.18)"
+                className="border border-white/10 bg-[#121010] p-6"
               >
-                {SITE_CONFIG.contactEmail}
-              </a>
-            </SpotlightCard>
+                <div className="relative z-10 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[#FF6B3D]">
+                    <Mail className="h-3.5 w-3.5" />
+                    DIRECT EMAIL
+                  </span>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="inline-flex items-center gap-1.5 border border-white/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B2A8A1] transition-colors hover:border-[#FF6B3D] hover:text-white"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="h-3 w-3 text-[#FF6B3D]" />
+                        <span>COPIED</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" />
+                        <span>COPY</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="relative z-10 mt-3 block break-all font-heading text-lg font-semibold text-white transition-colors hover:text-[#FF6B3D]"
+                >
+                  {SITE_CONFIG.contactEmail}
+                </a>
+              </SpotlightCard>
+            </div>
 
             <a
               href={SITE_CONFIG.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between border border-white/15 bg-[#260803] p-6 transition-all duration-300 hover:border-[#FF6235] hover:bg-[#310B05]"
+              className="contact-stagger-item group flex items-center justify-between border border-white/10 bg-[#121010] p-6 transition-all duration-300 hover:border-[#FF6B3D]/65 hover:bg-[#171413]"
             >
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F5E8DF]/65">
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#B2A8A1]">
                   INSTAGRAM
                 </p>
-                <p className="mt-1 font-heading text-lg font-semibold text-white group-hover:text-[#FF6235]">
+                <p className="mt-1 font-heading text-lg font-semibold text-white transition-colors group-hover:text-[#FF6B3D]">
                   {SITE_CONFIG.instagram.handle}
                 </p>
               </div>
-              <ArrowUpRight className="h-5 w-5 text-[#F5E8DF]/60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+              <ArrowUpRight className="h-5 w-5 text-[#B2A8A1] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF6B3D]" />
             </a>
 
             {YOUTUBE_CHANNELS.map((ch, idx) => (
@@ -219,38 +250,32 @@ export function ContactSection() {
                 href={ch.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between border border-white/15 bg-[#260803] p-6 transition-all duration-300 hover:border-[#FF6235] hover:bg-[#310B05]"
+                className="contact-stagger-item group flex items-center justify-between border border-white/10 bg-[#121010] p-6 transition-all duration-300 hover:border-[#FF6B3D]/65 hover:bg-[#171413]"
               >
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F5E8DF]/65">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#B2A8A1]">
                     YOUTUBE CHANNEL 0{idx + 1}
                   </p>
-                  <p className="mt-1 font-heading text-lg font-semibold text-white group-hover:text-[#FF6235]">
+                  <p className="mt-1 font-heading text-lg font-semibold text-white transition-colors group-hover:text-[#FF6B3D]">
                     {ch.name}
                   </p>
-                  <p className="font-mono text-[11px] text-[#F5E8DF]/70">
+                  <p className="font-mono text-[11px] text-[#B2A8A1]/85">
                     {ch.handle}
                   </p>
                 </div>
-                <ArrowUpRight className="h-5 w-5 text-[#F5E8DF]/60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                <ArrowUpRight className="h-5 w-5 text-[#B2A8A1] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF6B3D]" />
               </a>
             ))}
-          </motion.div>
+          </div>
 
           {/* Contact Form Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="border border-white/15 bg-[#260803] p-6 sm:p-8 lg:col-span-7"
-          >
+          <div className="contact-stagger-item border border-white/10 bg-[#121010] p-6 sm:p-8 lg:col-span-7">
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#F5E8DF]/85"
+                    className="mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#B2A8A1]"
                   >
                     NAME
                   </label>
@@ -265,10 +290,10 @@ export function ContactSection() {
                       if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
                     }}
                     placeholder="Your name"
-                    className="w-full border border-white/20 bg-[#170402] px-4 py-3 text-sm text-white placeholder:text-[#F5E8DF]/35 transition-colors focus:border-[#FF6235] focus:outline-none"
+                    className="w-full border border-white/15 bg-[#080707] px-4 py-3 text-sm text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none"
                   />
                   {errors.name && (
-                    <p className="mt-1.5 font-mono text-[11px] text-[#FF6235]">
+                    <p className="mt-1.5 font-mono text-[11px] text-[#FF6B3D]">
                       {errors.name}
                     </p>
                   )}
@@ -277,7 +302,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#F5E8DF]/85"
+                    className="mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#B2A8A1]"
                   >
                     EMAIL
                   </label>
@@ -292,10 +317,10 @@ export function ContactSection() {
                       if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
                     }}
                     placeholder="you@example.com"
-                    className="w-full border border-white/20 bg-[#170402] px-4 py-3 text-sm text-white placeholder:text-[#F5E8DF]/35 transition-colors focus:border-[#FF6235] focus:outline-none"
+                    className="w-full border border-white/15 bg-[#080707] px-4 py-3 text-sm text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none"
                   />
                   {errors.email && (
-                    <p className="mt-1.5 font-mono text-[11px] text-[#FF6235]">
+                    <p className="mt-1.5 font-mono text-[11px] text-[#FF6B3D]">
                       {errors.email}
                     </p>
                   )}
@@ -305,7 +330,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#F5E8DF]/85"
+                  className="mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#B2A8A1]"
                 >
                   SUBJECT
                 </label>
@@ -320,10 +345,10 @@ export function ContactSection() {
                     if (errors.subject) setErrors((p) => ({ ...p, subject: undefined }));
                   }}
                   placeholder="Project idea, collaboration, or inquiry"
-                  className="w-full border border-white/20 bg-[#170402] px-4 py-3 text-sm text-white placeholder:text-[#F5E8DF]/35 transition-colors focus:border-[#FF6235] focus:outline-none"
+                  className="w-full border border-white/15 bg-[#080707] px-4 py-3 text-sm text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none"
                 />
                 {errors.subject && (
-                  <p className="mt-1.5 font-mono text-[11px] text-[#FF6235]">
+                  <p className="mt-1.5 font-mono text-[11px] text-[#FF6B3D]">
                     {errors.subject}
                   </p>
                 )}
@@ -332,7 +357,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#F5E8DF]/85"
+                  className="mb-2 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#B2A8A1]"
                 >
                   MESSAGE
                 </label>
@@ -347,10 +372,10 @@ export function ContactSection() {
                     if (errors.message) setErrors((p) => ({ ...p, message: undefined }));
                   }}
                   placeholder="Tell me about what you'd like to build or discuss..."
-                  className="w-full resize-y border border-white/20 bg-[#170402] px-4 py-3 text-sm text-white placeholder:text-[#F5E8DF]/35 transition-colors focus:border-[#FF6235] focus:outline-none"
+                  className="w-full resize-y border border-white/15 bg-[#080707] px-4 py-3 text-sm text-white placeholder:text-[#B2A8A1]/40 transition-colors focus:border-[#FF6B3D] focus:outline-none"
                 />
                 {errors.message && (
-                  <p className="mt-1.5 font-mono text-[11px] text-[#FF6235]">
+                  <p className="mt-1.5 font-mono text-[11px] text-[#FF6B3D]">
                     {errors.message}
                   </p>
                 )}
@@ -369,15 +394,15 @@ export function ContactSection() {
               {outcome.kind === "unconfigured" && (
                 <div
                   role="alert"
-                  className="space-y-3 border border-[#FF6235]/55 bg-[#D94318]/18 p-4 text-sm text-[#F5E8DF]"
+                  className="space-y-3 border border-[#E84E24]/50 bg-[#E84E24]/12 p-4 text-sm text-[#F8F6F4]"
                 >
                   <div className="flex items-start gap-3">
-                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#FF6235]" />
+                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#FF6B3D]" />
                     <div className="space-y-1">
                       <p className="font-semibold text-white">
                         Mail Delivery Service Not Configured
                       </p>
-                      <p className="text-xs leading-relaxed text-[#F5E8DF]/90">
+                      <p className="text-xs leading-relaxed text-[#B2A8A1]">
                         {outcome.message}
                       </p>
                     </div>
@@ -385,7 +410,7 @@ export function ContactSection() {
                   <div className="flex flex-wrap gap-3 pl-8">
                     <a
                       href={mailtoHref}
-                      className="inline-flex items-center gap-1.5 border border-white/30 bg-[#D94318] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:bg-white hover:text-[#260803]"
+                      className="inline-flex items-center gap-1.5 border border-white/20 bg-[#E84E24] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:bg-white hover:text-[#0A0909]"
                     >
                       <span>OPEN IN EMAIL APP</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -394,7 +419,7 @@ export function ContactSection() {
                       href={SITE_CONFIG.instagram.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-white/25 bg-white/5 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:border-white"
+                      className="inline-flex items-center gap-1.5 border border-white/20 bg-white/5 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white hover:border-[#FF6B3D]"
                     >
                       <span>DM ON INSTAGRAM</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -414,7 +439,7 @@ export function ContactSection() {
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5E8DF]/60">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B2A8A1]/70">
                   VALIDATED CLIENT + SERVER SUBMISSION
                 </span>
 
@@ -422,7 +447,7 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="group inline-flex items-center gap-3 bg-[#D94318] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-white transition-all duration-300 hover:bg-white hover:text-[#260803] hover:shadow-[0_0_32px_rgba(255,98,53,0.45)] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="group inline-flex items-center gap-3 bg-gradient-to-r from-[#C93B14] to-[#E84E24] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-white transition-all duration-300 hover:from-white hover:to-white hover:text-[#0A0909] hover:shadow-[0_0_32px_rgba(232,78,36,0.45)] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B3D]"
                   >
                     <span>{submitting ? "SENDING..." : "SEND MESSAGE"}</span>
                     <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -430,7 +455,7 @@ export function ContactSection() {
                 </MagneticWrapper>
               </div>
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

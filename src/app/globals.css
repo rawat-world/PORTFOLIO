@@ -7,31 +7,27 @@
   --font-mono: "JetBrains Mono", monospace;
 
   --color-burnt: #d94318;
-  --color-vermilion: #f05225;
-  --color-ember: #ff6235;
-  --color-burgundy: #260803;
-  --color-burgundy-deep: #170402;
-  --color-cream: #f5e8df;
-  --color-obsidian: #260803;
-  --color-charcoal: #1e0603;
-  --color-graphite: #310b05;
-  --color-silver: #f5e8df;
-  --color-electric: #ff6235;
-  --color-electric-bright: #ffffff;
-  --color-violet: #f05225;
+  --color-vermilion: #e84e24;
+  --color-ember: #ff6b3d;
+  --color-obsidian: #0a0909;
+  --color-charcoal: #121010;
+  --color-graphite: #1a1716;
+  --color-alabaster: #f8f6f4;
+  --color-stone: #b2a8a1;
+  --color-cream: #f3eae3;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #260803;
-    color: #ffffff;
+    background-color: #0a0909;
+    color: #f8f6f4;
     overflow-x: clip;
   }
 
   body {
-    background-color: #260803;
-    color: #ffffff;
+    background-color: #0a0909;
+    color: #f8f6f4;
     font-family: var(--font-sans);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -39,50 +35,73 @@
   }
 
   ::selection {
-    background-color: rgba(255, 98, 53, 0.45);
+    background-color: rgba(232, 78, 36, 0.38);
     color: #ffffff;
   }
 }
 
-/* Custom warm burnt-orange architectural scrollbar */
+/* Studio charcoal + burnt-orange scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #170402;
+  background: #0a0909;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #ff6235, #d94318);
+  background: linear-gradient(180deg, #ff6b3d, #d94318);
   border-radius: 9999px;
 }
 
-/* Subtle cinematic film grain & editorial grids */
 .bg-noise {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 0);
-  background-size: 20px 20px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 22px 22px;
 }
 
 .bg-architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 120px 120px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 96px 96px;
 }
 
-/* Luminous glass surface */
 .glass-panel {
   background: linear-gradient(
     145deg,
-    rgba(38, 8, 3, 0.88) 0%,
-    rgba(23, 4, 2, 0.96) 100%
+    rgba(20, 18, 17, 0.86) 0%,
+    rgba(10, 9, 9, 0.96) 100%
   );
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
-/* Animated gradient sheen for subtle progress tracks */
+/* Signature metallic light shimmer across RAWAT name */
+@keyframes textShimmerSweep {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.rawat-name-shimmer {
+  background: linear-gradient(
+    110deg,
+    #ffffff 32%,
+    #ffb49c 46%,
+    #ff6b3d 50%,
+    #ffffff 56%,
+    #f8f6f4 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmerSweep 5.5s linear infinite;
+}
+
 @keyframes shimmerSlide {
   0% {
     transform: translateX(-100%);
@@ -96,38 +115,6 @@
   animation: shimmerSlide 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Editorial ticker marquee */
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes marqueeScrollReverse {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-.animate-marquee {
-  animation: marqueeScroll 32s linear infinite;
-}
-
-.animate-marquee-reverse {
-  animation: marqueeScrollReverse 36s linear infinite;
-}
-
-.animate-marquee:hover,
-.animate-marquee-reverse:hover {
-  animation-play-state: paused;
-}
-
 @keyframes slowSpin {
   from {
     transform: rotate(0deg);
@@ -138,7 +125,34 @@
 }
 
 .animate-slow-spin {
-  animation: slowSpin 18s linear infinite;
+  animation: slowSpin 16s linear infinite;
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-slow-spin-reverse {
+  animation: slowSpinReverse 22s linear infinite;
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
 }
 
 @keyframes scanSweep {
@@ -160,12 +174,17 @@
 }
 
 .animate-scan-sweep {
-  animation: scanSweep 4.5s ease-in-out infinite;
+  animation: scanSweep 4.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+  }
+
+  .rawat-name-shimmer {
+    animation: none !important;
+    background-position: 0% center !important;
   }
 
   *,

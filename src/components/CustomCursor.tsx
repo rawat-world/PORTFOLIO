@@ -89,12 +89,12 @@ export function CustomCursor() {
           height: hasLabel ? 30 : cursorState.hovering ? 46 : 32,
           borderColor:
             hasLabel || cursorState.hovering
-              ? "rgba(255, 255, 255, 0.85)"
-              : "rgba(255, 255, 255, 0.35)",
+              ? "rgba(255, 107, 61, 0.9)"
+              : "rgba(255, 255, 255, 0.3)",
           backgroundColor: hasLabel
-            ? "rgba(38, 8, 3, 0.92)"
+            ? "rgba(10, 9, 9, 0.92)"
             : cursorState.hovering
-              ? "rgba(255, 98, 53, 0.16)"
+              ? "rgba(232, 78, 36, 0.14)"
               : "rgba(255, 255, 255, 0)",
         }}
         transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -102,7 +102,7 @@ export function CustomCursor() {
         aria-hidden="true"
       >
         {hasLabel && (
-          <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[#FF6B3D]">
             {cursorState.label}
           </span>
         )}
@@ -119,7 +119,7 @@ export function CustomCursor() {
           scale: hasLabel ? 0 : cursorState.hovering ? 0.55 : 1,
           opacity: hasLabel ? 0 : 1,
         }}
-        className="pointer-events-none fixed left-0 top-0 z-[96] hidden h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,98,53,0.95)] md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[96] hidden h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,107,61,0.9)] md:block"
         aria-hidden="true"
       />
     </>

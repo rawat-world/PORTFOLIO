@@ -20,7 +20,11 @@ export interface InterestItem {
 
 export interface SkillItem {
   name: string;
+  code: string;
+  layer: string;
   focusLabel: string;
+  summary: string;
+  stageTag: "CORE STACK" | "ACTIVE FOCUS" | "EXPLORING";
   signalPattern: number[];
 }
 
@@ -28,6 +32,7 @@ export interface SkillCategory {
   id: string;
   label: string;
   eyebrow: string;
+  layerBadge: string;
   description: string;
   items: SkillItem[];
 }
@@ -173,32 +178,53 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: "frontend",
     label: "FRONTEND",
     eyebrow: "01 / INTERFACE CRAFT",
+    layerBadge: "CLIENT LAYER",
     description:
       "Building responsive, tactile, motion-driven web experiences with visual clarity.",
     items: [
       {
         name: "HTML",
+        code: "HTM",
+        layer: "MARKUP",
         focusLabel: "Semantic Structure",
+        summary: "Accessible landmarks, clean document hierarchy, and SEO-friendly markup.",
+        stageTag: "CORE STACK",
         signalPattern: [0.55, 0.85, 0.72, 0.95, 0.68],
       },
       {
         name: "CSS",
+        code: "CSS",
+        layer: "STYLING",
         focusLabel: "Layout & Motion Styling",
+        summary: "Grid/Flexbox systems, glass layers, custom properties, and keyframe polish.",
+        stageTag: "CORE STACK",
         signalPattern: [0.7, 0.92, 0.8, 0.65, 0.9],
       },
       {
         name: "JavaScript",
+        code: "JS",
+        layer: "INTERACTION",
         focusLabel: "Interactive Logic",
+        summary: "DOM manipulation, event choreography, async flows, and browser APIs.",
+        stageTag: "CORE STACK",
         signalPattern: [0.62, 0.78, 0.94, 0.82, 0.74],
       },
       {
         name: "Responsive Web Design",
+        code: "RWD",
+        layer: "ADAPTIVE",
         focusLabel: "Multi-Device Precision",
+        summary: "Fluid typography and adaptive breakpoints from mobile phones to widescreens.",
+        stageTag: "CORE STACK",
         signalPattern: [0.8, 0.66, 0.88, 0.92, 0.72],
       },
       {
         name: "UI/UX Fundamentals",
+        code: "UX",
+        layer: "SYSTEMS",
         focusLabel: "Hierarchy & Flow",
+        summary: "Clear visual contrast, intentional spacing, and friction-free user journeys.",
+        stageTag: "ACTIVE FOCUS",
         signalPattern: [0.68, 0.9, 0.76, 0.84, 0.95],
       },
     ],
@@ -207,32 +233,53 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: "backend",
     label: "BACKEND AND PROGRAMMING",
     eyebrow: "02 / SYSTEMS & LOGIC",
+    layerBadge: "SERVER & DATA",
     description:
       "Exploring server logic, data modeling, and connected application workflows.",
     items: [
       {
         name: "Python",
+        code: "PY",
+        layer: "SCRIPTING",
         focusLabel: "Scripting & Automation",
+        summary: "Clean utility scripting, workflow automation, and AI experimentation.",
+        stageTag: "ACTIVE FOCUS",
         signalPattern: [0.75, 0.9, 0.68, 0.86, 0.8],
       },
       {
         name: "JavaScript",
+        code: "ES",
+        layer: "RUNTIME",
         focusLabel: "Runtime & Async Flow",
+        summary: "Full-stack fetch pipelines, API handlers, and modular logic across app routes.",
+        stageTag: "CORE STACK",
         signalPattern: [0.68, 0.84, 0.92, 0.74, 0.88],
       },
       {
         name: "Backend Development",
+        code: "SRV",
+        layer: "ARCHITECTURE",
         focusLabel: "Application Architecture",
+        summary: "Request validation, route handlers, auth flows, and service boundaries.",
+        stageTag: "EXPLORING",
         signalPattern: [0.6, 0.78, 0.85, 0.72, 0.9],
       },
       {
         name: "API Integration",
+        code: "API",
+        layer: "REST / JSON",
         focusLabel: "Connected Services",
+        summary: "Integrating external REST endpoints, webhooks, and AI model interfaces.",
+        stageTag: "ACTIVE FOCUS",
         signalPattern: [0.82, 0.72, 0.94, 0.8, 0.76],
       },
       {
         name: "Database Fundamentals",
+        code: "DB",
+        layer: "PERSISTENCE",
         focusLabel: "Structured Persistence",
+        summary: "Relational tables, user records, and structured query concepts.",
+        stageTag: "EXPLORING",
         signalPattern: [0.66, 0.82, 0.74, 0.88, 0.7],
       },
     ],
@@ -241,42 +288,71 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: "tools",
     label: "TOOLS AND PLATFORMS",
     eyebrow: "03 / ENVIRONMENT & WORKFLOW",
+    layerBadge: "DEV INFRASTRUCTURE",
     description:
       "Modern developer tooling, version control, cloud platforms, and mobile terminals.",
     items: [
       {
         name: "Git",
+        code: "GIT",
+        layer: "VERSIONING",
         focusLabel: "Version Tracking",
+        summary: "Branching, clean commit history, and safe repository workflows.",
+        stageTag: "CORE STACK",
         signalPattern: [0.72, 0.88, 0.78, 0.92, 0.7],
       },
       {
         name: "GitHub",
+        code: "GH",
+        layer: "HOSTING",
         focusLabel: "Code Hosting & Flow",
+        summary: "Remote repository management, version backups, and project collaboration.",
+        stageTag: "CORE STACK",
         signalPattern: [0.84, 0.74, 0.9, 0.8, 0.86],
       },
       {
         name: "VS Code",
+        code: "VSC",
+        layer: "WORKSPACE",
         focusLabel: "Primary Workspace",
+        summary: "Daily coding environment with linting, TypeScript checks, and extensions.",
+        stageTag: "CORE STACK",
         signalPattern: [0.9, 0.82, 0.94, 0.78, 0.88],
       },
       {
         name: "Firebase",
+        code: "FB",
+        layer: "CLOUD BAAS",
         focusLabel: "Realtime & Auth Exploration",
+        summary: "Authentication flows, cloud storage, and app prototyping concepts.",
+        stageTag: "EXPLORING",
         signalPattern: [0.68, 0.86, 0.74, 0.9, 0.72],
       },
       {
         name: "Supabase",
+        code: "SB",
+        layer: "POSTGRES",
         focusLabel: "Postgres & Backend Platform",
+        summary: "Exploring SQL-backed auth, tables, and serverless application APIs.",
+        stageTag: "EXPLORING",
         signalPattern: [0.76, 0.9, 0.82, 0.7, 0.88],
       },
       {
         name: "Vercel",
+        code: "VCL",
+        layer: "DEPLOYMENT",
         focusLabel: "Web Deployment Platform",
+        summary: "Fast preview builds and modern Next.js production hosting.",
+        stageTag: "ACTIVE FOCUS",
         signalPattern: [0.82, 0.76, 0.92, 0.86, 0.78],
       },
       {
         name: "Termux",
+        code: "TMX",
+        layer: "SHELL CLI",
         focusLabel: "Mobile Linux Environment",
+        summary: "Running terminal utilities, Git, and CLI tooling directly on Android.",
+        stageTag: "ACTIVE FOCUS",
         signalPattern: [0.7, 0.84, 0.76, 0.88, 0.92],
       },
     ],
@@ -285,37 +361,62 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: "ai-creative",
     label: "AI AND CREATIVE TECHNOLOGY",
     eyebrow: "04 / INTELLIGENCE & MEDIA",
+    layerBadge: "INTELLIGENCE & MEDIA",
     description:
       "Combining generative AI workflows, prompt craft, and cinematic visual editing.",
     items: [
       {
         name: "AI Tools",
+        code: "AI",
+        layer: "WORKFLOW",
         focusLabel: "Applied Productivity",
+        summary: "Leveraging modern AI copilots to prototype, debug, and accelerate builds.",
+        stageTag: "ACTIVE FOCUS",
         signalPattern: [0.86, 0.74, 0.94, 0.88, 0.82],
       },
       {
         name: "Gemini API",
+        code: "GEM",
+        layer: "GEN AI SDK",
         focusLabel: "AI Integration Exploration",
+        summary: "Building intelligent conversational features and assistant concept prototypes.",
+        stageTag: "ACTIVE FOCUS",
         signalPattern: [0.78, 0.92, 0.84, 0.95, 0.76],
       },
       {
         name: "AI Assistant Concepts",
+        code: "BOT",
+        layer: "ASSISTANT",
         focusLabel: "Conversational Design",
+        summary: "Designing context-aware personal assistant workflows like Liza AI.",
+        stageTag: "ACTIVE FOCUS",
         signalPattern: [0.84, 0.88, 0.74, 0.9, 0.86],
       },
       {
         name: "Prompt Engineering",
+        code: "PRM",
+        layer: "REASONING",
         focusLabel: "Structured Reasoning",
+        summary: "Crafting clear system instructions, schemas, and reliable model outputs.",
+        stageTag: "ACTIVE FOCUS",
         signalPattern: [0.88, 0.78, 0.92, 0.82, 0.9],
       },
       {
         name: "Video Editing",
+        code: "VID",
+        layer: "POST MEDIA",
         focusLabel: "Visual Storytelling",
+        summary: "Pacing cuts, kinetic typography, gaming edits, and motion composition.",
+        stageTag: "CORE STACK",
         signalPattern: [0.8, 0.94, 0.76, 0.86, 0.9],
       },
       {
         name: "Creative Design",
+        code: "DES",
+        layer: "AESTHETICS",
         focusLabel: "Digital Aesthetics",
+        summary: "Editorial grids, bold contrast palettes, and cohesive visual identity.",
+        stageTag: "ACTIVE FOCUS",
         signalPattern: [0.74, 0.88, 0.92, 0.8, 0.94],
       },
     ],

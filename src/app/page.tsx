@@ -2,6 +2,7 @@ import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
 import { ContentSection } from "@/components/ContentSection";
 import { CustomCursor } from "@/components/CustomCursor";
+import { EmberParticles } from "@/components/EmberParticles";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
 import { KineticMarquee } from "@/components/InteractivePrimitives";
@@ -38,6 +39,7 @@ export default function HomePage() {
       <Preloader />
       <ScrollProgress />
       <CustomCursor />
+      <EmberParticles density={28} />
       <Navbar />
 
       <main id="main-content" className="relative">
