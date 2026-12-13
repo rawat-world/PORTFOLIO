@@ -77,7 +77,7 @@ export function BrandMark({
   className = "",
 }: BrandMarkProps) {
   const prefersReducedMotion = useReducedMotion();
-  const letters = (variant === "pill" ? "rawat" : "RAWAT").split("");
+  const letters = "RAWAT".split("");
 
   return (
     <motion.span
@@ -99,7 +99,7 @@ export function BrandMark({
       )}
 
       {!compact && (
-        <span className="inline-flex items-baseline font-mono text-base font-bold tracking-[-0.05em] text-white sm:text-[1.05rem]">
+        <span className="inline-flex items-baseline font-mono text-base font-bold tracking-[0.02em] text-white sm:text-[1.05rem]">
           {letters.map((char, idx) => (
             <motion.span
               key={idx}

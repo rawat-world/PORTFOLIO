@@ -43,40 +43,40 @@ export function Hero3DCanvas() {
     const group = new THREE.Group();
     scene.add(group);
 
-    // Outer architectural wireframe polyhedron (Monochrome White)
-    const icoGeo = new THREE.IcosahedronGeometry(2.35, isCompact ? 1 : 2);
+    // Outer architectural wireframe polyhedron (Monochrome White) — framed wide behind Hero video subject
+    const icoGeo = new THREE.IcosahedronGeometry(2.85, isCompact ? 1 : 2);
     const wireGeo = new THREE.WireframeGeometry(icoGeo);
     const wireMat = new THREE.LineBasicMaterial({
       color: 0xffffff,
       transparent: true,
-      opacity: 0.12,
+      opacity: 0.2,
     });
     const wireMesh = new THREE.LineSegments(wireGeo, wireMat);
     group.add(wireMesh);
 
     // Inner crimson halftone point-cloud knot (#FF2A2A)
     const knotGeo = new THREE.TorusKnotGeometry(
-      1.32,
-      0.38,
-      isCompact ? 72 : 120,
+      1.68,
+      0.42,
+      isCompact ? 76 : 128,
       isCompact ? 12 : 18
     );
     const pointsMat = new THREE.PointsMaterial({
       color: 0xff2a2a,
-      size: isCompact ? 0.045 : 0.036,
+      size: isCompact ? 0.05 : 0.042,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.85,
       sizeAttenuation: true,
     });
     const pointsMesh = new THREE.Points(knotGeo, pointsMat);
     group.add(pointsMesh);
 
     // Outer equatorial orbital ring (Fine White Line)
-    const ringGeo = new THREE.TorusGeometry(3.05, 0.008, 8, isCompact ? 64 : 96);
+    const ringGeo = new THREE.TorusGeometry(3.45, 0.01, 8, isCompact ? 64 : 96);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
       transparent: true,
-      opacity: 0.2,
+      opacity: 0.28,
     });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
     ringMesh.rotation.x = Math.PI / 2.6;
@@ -172,7 +172,7 @@ export function Hero3DCanvas() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[2] opacity-85"
+      className="pointer-events-none absolute inset-0 z-[1] opacity-95"
     />
   );
 }

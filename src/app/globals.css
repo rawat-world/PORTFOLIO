@@ -165,6 +165,41 @@
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.26);
 }
 
+/* Soft studio feather around Hero video subject so background 3D & halftone radiate from behind */
+.hero-video-stage-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 82% at 50% 44%,
+    #000000 50%,
+    rgba(0, 0, 0, 0.72) 74%,
+    transparent 97%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 82% at 50% 44%,
+    #000000 50%,
+    rgba(0, 0, 0, 0.72) 74%,
+    transparent 97%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-video-stage-mask {
+    -webkit-mask-image: radial-gradient(
+      ellipse 46% 88% at 48% 46%,
+      #000000 40%,
+      rgba(0, 0, 0, 0.65) 63%,
+      rgba(0, 0, 0, 0.14) 84%,
+      transparent 98%
+    );
+    mask-image: radial-gradient(
+      ellipse 46% 88% at 48% 46%,
+      #000000 40%,
+      rgba(0, 0, 0, 0.65) 63%,
+      rgba(0, 0, 0, 0.14) 84%,
+      transparent 98%
+    );
+  }
+}
+
 /* Metallic Monochrome + Crimson Sweep for RAWAT Name */
 @keyframes textShimmerSweep {
   0% {

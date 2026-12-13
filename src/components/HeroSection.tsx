@@ -331,7 +331,7 @@ export function HeroSection() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex h-[100svh] min-h-[580px] w-full flex-col justify-between overflow-hidden bg-[#000000] pt-20 pb-4 sm:min-h-[640px] sm:pt-28 sm:pb-8"
+      className="relative z-[2] flex h-[100svh] min-h-[580px] w-full flex-col justify-between overflow-hidden bg-[#000000] pt-20 pb-4 sm:min-h-[640px] sm:pt-28 sm:pb-8"
     >
       {/* 1. LOOP AMBIENT HALFTONE + DUAL HUMAN/AI GLOW + BACKGROUND RAWAT */}
       <div
@@ -357,7 +357,7 @@ export function HeroSection() {
 
         {/* Dual Red & White Halftone Dot Matrix Accent Zones */}
         <div
-          className="halftone-dots-red absolute bottom-0 left-0 top-0 w-1/2 opacity-40"
+          className="halftone-dots-red absolute bottom-0 left-0 top-0 w-1/2 opacity-55"
           style={{
             maskImage:
               "radial-gradient(ellipse 75% 55% at 15% 48%, black, transparent)",
@@ -366,7 +366,7 @@ export function HeroSection() {
           }}
         />
         <div
-          className="halftone-dots-white absolute bottom-0 right-0 top-0 w-1/2 opacity-35"
+          className="halftone-dots-white absolute bottom-0 right-0 top-0 w-1/2 opacity-45"
           style={{
             maskImage:
               "radial-gradient(ellipse 75% 55% at 85% 48%, black, transparent)",
@@ -380,7 +380,7 @@ export function HeroSection() {
           ref={bgWatermarkRef}
           className="absolute inset-x-0 top-[14%] flex justify-center sm:top-[11%] md:top-[8%]"
         >
-          <p className="flex font-mono text-[clamp(4.4rem,22vw,21rem)] font-bold uppercase leading-[0.82] tracking-[-0.06em] text-white/[0.045] select-none">
+          <p className="flex font-mono text-[clamp(4.4rem,22vw,21rem)] font-bold uppercase leading-[0.82] tracking-[-0.06em] text-white/[0.08] select-none">
             {RAWAT_LETTERS.map((char, idx) => (
               <motion.span
                 key={idx}
@@ -411,10 +411,14 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* 2. SCROLL-CONTROLLED MONOCHROME VIDEO BACKGROUND (NO AUTOPLAY / NO LOOP) */}
+      {/* 2. INTERACTIVE THREE.JS 3D SCULPTURE & GRID STRICTLY BEHIND THE VIDEO */}
+      <Hero3DCanvas />
+      <ArchitecturalGridOverlay className="z-[1] opacity-45" />
+
+      {/* 3. SCROLL-CONTROLLED MONOCHROME VIDEO IN FRONT OF BACKGROUND ANIMATION (NO AUTOPLAY / NO LOOP) */}
       <div
         ref={videoWrapRef}
-        className="pointer-events-none absolute inset-0 z-[1] flex items-end justify-center overflow-hidden will-change-transform"
+        className="hero-video-stage-mask pointer-events-none absolute inset-0 z-[2] flex items-end justify-center overflow-hidden will-change-transform"
       >
         <div className="relative h-full w-full">
           <Image
@@ -423,7 +427,7 @@ export function HeroSection() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[50%_10%] grayscale contrast-[1.24] brightness-[0.68]"
+            className="object-cover object-[50%_10%] grayscale contrast-[1.24] brightness-[0.76]"
           />
 
           {!posterFallbackOnly && (
@@ -438,32 +442,28 @@ export function HeroSection() {
               disablePictureInPicture
               onError={() => setVideoFailed(true)}
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover object-[50%_10%] grayscale contrast-[1.24] brightness-[0.68]"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_10%] grayscale contrast-[1.24] brightness-[0.76]"
             />
           )}
 
-          {/* Deep Black Vignette + Crimson Edge Rim */}
+          {/* Soft Black Rim Integration Around Center Subject */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 46% 66% at 50% 48%, rgba(0,0,0,0.08) 12%, rgba(0,0,0,0.78) 60%, rgba(0,0,0,0.97) 92%)",
+                "radial-gradient(ellipse 48% 72% at 50% 48%, rgba(0,0,0,0) 32%, rgba(0,0,0,0.45) 68%, rgba(0,0,0,0.88) 95%)",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.12) 26%, rgba(0,0,0,0.22) 64%, rgba(0,0,0,0.94) 100%)",
+                "linear-gradient(180deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.04) 24%, rgba(0,0,0,0.12) 68%, rgba(0,0,0,0.88) 100%)",
             }}
           />
-          <div className="bg-noise absolute inset-0 opacity-35" />
+          <div className="bg-noise absolute inset-0 opacity-25" />
         </div>
       </div>
-
-      {/* 3. INTERACTIVE THREE.JS HALFTONE 3D OBJECT & ARCHITECTURAL GRID */}
-      <Hero3DCanvas />
-      <ArchitecturalGridOverlay className="z-[3] opacity-40" />
 
       {/* 4. FOREGROUND LOOP ASYMMETRIC COMPOSITION */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 sm:px-6 lg:px-8">
@@ -690,8 +690,8 @@ export function HeroSection() {
                     <p className="font-mono text-[9px] lowercase tracking-[0.1em] text-white/45 sm:text-[10px]">
                       let&apos;s talk
                     </p>
-                    <p className="mt-0.5 font-mono text-xs font-bold tracking-tight text-white sm:text-sm">
-                      rawat.
+                    <p className="mt-0.5 font-mono text-xs font-bold tracking-wider text-white sm:text-sm">
+                      RAWAT<span className="text-[#FF2A2A]">.</span>
                     </p>
                     <p className="font-sans text-[10px] font-medium text-[#FF2A2A] sm:text-[11px]">
                       All-Round Dev
