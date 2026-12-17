@@ -90,12 +90,40 @@ export function SkillsSection() {
       className="relative overflow-hidden border-t border-white/[0.06] bg-[#0A0A0C] py-16 sm:py-24 lg:py-32"
     >
       <ArchitecturalGridOverlay className="opacity-20" />
+
+      {/* Optical Refraction Backdrop Layer Behind Liquid Glass Containers */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-12 h-[340px] w-[340px] rounded-full sm:h-[420px] sm:w-[420px]"
+        className="halftone-dots-red pointer-events-none absolute inset-0 opacity-25"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 80% 70% at 50% 50%, black 25%, transparent 90%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 80% 70% at 50% 50%, black 25%, transparent 90%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 top-12 h-[360px] w-[360px] rounded-full sm:h-[520px] sm:w-[520px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(255,42,42,0.12) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(255,42,42,0.18) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-1/2 h-[340px] w-[340px] -translate-y-1/2 rounded-full sm:h-[480px] sm:w-[480px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-12 right-1/4 h-[320px] w-[320px] rounded-full sm:h-[420px] sm:w-[420px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(255,42,42,0.14) 0%, transparent 70%)",
         }}
       />
 
@@ -110,17 +138,17 @@ export function SkillsSection() {
             tone="dark"
           />
 
-          <div className="w-fit rounded-2xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 backdrop-blur-md">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#FF2A2A]">
+          <div className="liquid-glass-card relative w-fit rounded-2xl px-4 py-3">
+            <p className="relative z-10 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#FF2A2A]">
               CAPABILITY MATRIX
             </p>
-            <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
-              {String(totalCount).padStart(2, "0")} ACTIVE SLOTS • NO FAKE SCORES
+            <p className="relative z-10 mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-white/65">
+              {String(totalCount).padStart(2, "0")} LIQUID GLASS SLOTS • NO FAKE SCORES
             </p>
           </div>
         </div>
 
-        {/* Capsule Switcher Bar */}
+        {/* Liquid Glass Capsule Switcher Bar */}
         <div
           role="tablist"
           aria-label="Skill Categories"
@@ -131,23 +159,23 @@ export function SkillsSection() {
             role="tab"
             aria-selected={selectedTab === "all"}
             onClick={() => setSelectedTab("all")}
-            className={`relative inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] ${
+            className={`relative inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] ${
               selectedTab === "all"
-                ? "border-[#FF2A2A]/60 text-white"
-                : "border-white/[0.1] bg-white/[0.02] text-white/50 hover:border-white/25 hover:text-white"
+                ? "border-t-white/60 border-[#FF2A2A]/70 text-white"
+                : "liquid-glass-pill-btn text-white/70 hover:text-white"
             }`}
           >
             {selectedTab === "all" && (
               <motion.span
                 layoutId="skillsCategoryBg"
                 transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                className="absolute inset-0 -z-10 rounded-full bg-[#FF2A2A]"
+                className="absolute inset-0 -z-10 rounded-full border-t border-white/50 bg-gradient-to-b from-[#FF4040] to-[#C81616] shadow-[0_6px_20px_rgba(255,42,42,0.4)]"
               />
             )}
             <span>ALL STACKS</span>
             <span
               className={`font-mono text-[9px] ${
-                selectedTab === "all" ? "text-black/85 font-bold" : "text-[#FF2A2A]"
+                selectedTab === "all" ? "text-black/90 font-bold" : "text-[#FF2A2A]"
               }`}
             >
               ({totalCount})
@@ -163,24 +191,24 @@ export function SkillsSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedTab(category.id)}
-                className={`relative inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] ${
+                className={`relative inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] ${
                   active
-                    ? "border-[#FF2A2A]/60 text-white"
-                    : "border-white/[0.1] bg-white/[0.02] text-white/50 hover:border-white/25 hover:text-white"
+                    ? "border-t-white/60 border-[#FF2A2A]/70 text-white"
+                    : "liquid-glass-pill-btn text-white/70 hover:text-white"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="skillsCategoryBg"
                     transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-[#FF2A2A]"
+                    className="absolute inset-0 -z-10 rounded-full border-t border-white/50 bg-gradient-to-b from-[#FF4040] to-[#C81616] shadow-[0_6px_20px_rgba(255,42,42,0.4)]"
                   />
                 )}
                 <span className="text-[9px] opacity-65">0{cIdx + 1}</span>
                 <span>{category.label}</span>
                 <span
                   className={`text-[9px] ${
-                    active ? "text-black/85 font-bold" : "text-[#FF2A2A]"
+                    active ? "text-black/90 font-bold" : "text-[#FF2A2A]"
                   }`}
                 >
                   ({String(category.items.length).padStart(2, "0")})
@@ -190,20 +218,20 @@ export function SkillsSection() {
           })}
         </div>
 
-        {/* Architectural Frosted Racks */}
+        {/* Liquid Glass Engineering Racks */}
         <div ref={gridContainerRef} className="mt-8 space-y-8 sm:mt-10 sm:space-y-10">
           {visibleCategories.map((category) => (
             <div
               key={`${selectedTab}-${category.id}`}
-              className="skill-rack rounded-[24px] border border-white/[0.08] bg-black/75 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.6)] backdrop-blur-md sm:p-7"
+              className="skill-rack liquid-glass-rack rounded-[28px] p-4 sm:p-7"
             >
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#FF2A2A]">
                       {category.eyebrow}
                     </span>
-                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/55">
+                    <span className="rounded-full border border-white/20 bg-white/[0.07] px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/75 backdrop-blur-md">
                       {category.layerBadge}
                     </span>
                   </div>
@@ -213,16 +241,16 @@ export function SkillsSection() {
                 </div>
 
                 <div className="flex flex-col items-start gap-1 sm:items-end">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/65">
                     {String(category.items.length).padStart(2, "0")} MODULAR SLOTS
                   </span>
-                  <p className="max-w-md font-sans text-xs leading-relaxed text-white/45 sm:text-right sm:text-sm">
+                  <p className="max-w-md font-sans text-xs leading-relaxed text-white/50 sm:text-right sm:text-sm">
                     {category.description}
                   </p>
                 </div>
               </div>
 
-              <div className="rack-divider my-6 h-[1px] w-full origin-left bg-gradient-to-r from-[#FF2A2A] via-white/15 to-transparent" />
+              <div className="rack-divider my-6 h-[1px] w-full origin-left bg-gradient-to-r from-[#FF2A2A] via-white/25 to-transparent" />
 
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
                 {category.items.map((skill, idx) => {
@@ -245,13 +273,13 @@ export function SkillsSection() {
                     >
                       <SpotlightCard
                         enableTilt
-                        spotlightColor="rgba(255, 42, 42, 0.2)"
-                        className="flex h-full flex-col justify-between rounded-[20px] border border-white/[0.08] bg-white/[0.02] p-4 transition-all duration-300 hover:border-[#FF2A2A]/50 hover:bg-white/[0.04] sm:p-5"
+                        spotlightColor="rgba(255, 255, 255, 0.14)"
+                        className="liquid-glass-card flex h-full flex-col justify-between rounded-[22px] p-4 sm:p-5"
                       >
                         <div className="relative z-10">
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex items-center gap-3.5">
-                              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-black font-mono text-xs font-bold tracking-wider text-white transition-all duration-300 group-hover:scale-105 group-hover:border-[#FF2A2A] group-hover:bg-[#FF2A2A] group-hover:text-white">
+                              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/25 border-t-white/50 bg-gradient-to-br from-white/[0.18] via-white/[0.04] to-white/[0.1] font-mono text-xs font-bold tracking-wider text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_6px_16px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#FF2A2A] group-hover:bg-gradient-to-br group-hover:from-[#FF4040] group-hover:to-[#B81414]">
                                 {skill.code}
                               </span>
 
@@ -260,8 +288,8 @@ export function SkillsSection() {
                                   <span className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#FF2A2A]">
                                     {String(idx + 1).padStart(2, "0")}
                                   </span>
-                                  <span className="text-white/20">•</span>
-                                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">
+                                  <span className="text-white/25">•</span>
+                                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/50">
                                     {skill.layer}
                                   </span>
                                 </div>
@@ -272,29 +300,29 @@ export function SkillsSection() {
                             </div>
 
                             <span
-                              className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.16em] ${
+                              className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.16em] backdrop-blur-md ${
                                 skill.stageTag === "CORE STACK"
-                                  ? "border-[#FF2A2A]/45 bg-[#FF2A2A]/12 text-[#FF2A2A]"
+                                  ? "border-[#FF2A2A]/50 bg-[#FF2A2A]/16 text-[#FF4040] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
                                   : skill.stageTag === "ACTIVE FOCUS"
-                                    ? "border-white/20 bg-white/[0.05] text-white/80"
-                                    : "border-white/10 bg-transparent text-white/45"
+                                    ? "border-white/25 bg-white/[0.08] text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                                    : "border-white/15 bg-white/[0.03] text-white/55"
                               }`}
                             >
                               {skill.stageTag}
                             </span>
                           </div>
 
-                          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-white/75">
+                          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80">
                             {skill.focusLabel}
                           </p>
-                          <p className="mt-1.5 font-sans text-xs leading-relaxed text-white/50">
+                          <p className="mt-1.5 font-sans text-xs leading-relaxed text-white/55">
                             {skill.summary}
                           </p>
                         </div>
 
-                        <div className="relative z-10 mt-5 border-t border-white/[0.08] pt-3.5">
+                        <div className="relative z-10 mt-5 border-t border-white/[0.12] pt-3.5">
                           <div className="flex items-center justify-between gap-3">
-                            <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">
+                            <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">
                               FOCUS SIGNAL
                             </span>
 
@@ -305,23 +333,19 @@ export function SkillsSection() {
                               {[0, 1, 2, 3, 4].map((segIdx) => {
                                 const lit = segIdx < activeSegments;
                                 return (
-                                  <motion.span
+                                  <span
                                     key={segIdx}
-                                    animate={
-                                      lit && !prefersReducedMotion
-                                        ? { opacity: [0.55, 1, 0.55] }
+                                    style={
+                                      lit
+                                        ? {
+                                            transitionDelay: `${segIdx * 35}ms`,
+                                          }
                                         : undefined
                                     }
-                                    transition={{
-                                      duration: 1.8,
-                                      delay: idx * 0.1 + segIdx * 0.14,
-                                      repeat: Infinity,
-                                      ease: "easeInOut",
-                                    }}
                                     className={`h-1.5 w-4 rounded-full transition-all duration-300 ${
                                       lit
-                                        ? "bg-gradient-to-r from-[#FF2A2A] to-white/90"
-                                        : "bg-white/10"
+                                        ? "bg-gradient-to-r from-[#FF2A2A] to-white/95 opacity-80 shadow-[0_0_8px_rgba(255,42,42,0.4)] group-hover:scale-x-105 group-hover:opacity-100 group-hover:shadow-[0_0_12px_rgba(255,42,42,0.8)]"
+                                        : "bg-white/12 group-hover:bg-white/20"
                                     }`}
                                   />
                                 );
@@ -329,7 +353,7 @@ export function SkillsSection() {
                             </div>
                           </div>
 
-                          <div className="relative mt-2.5 h-[1.5px] w-full overflow-hidden rounded-full bg-white/10">
+                          <div className="relative mt-2.5 h-[1.5px] w-full overflow-hidden rounded-full bg-white/12">
                             <div
                               className={`h-full w-1/2 bg-gradient-to-r from-transparent via-[#FF2A2A] to-white ${
                                 prefersReducedMotion ? "" : "animate-shimmer-slide"

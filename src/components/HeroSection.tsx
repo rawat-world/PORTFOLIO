@@ -52,6 +52,7 @@ export function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const bgWatermarkRef = useRef<HTMLDivElement>(null);
+  const ambientParallaxRef = useRef<HTMLDivElement>(null);
   const introTextRef = useRef<HTMLDivElement>(null);
   const midBeatRef = useRef<HTMLDivElement>(null);
   const fgTitleRef = useRef<HTMLDivElement>(null);
@@ -62,6 +63,7 @@ export function HeroSection() {
   const scrubProgressBarRef = useRef<HTMLDivElement>(null);
   const scrubPercentRef = useRef<HTMLSpanElement>(null);
   const scrubFrameRef = useRef<HTMLSpanElement>(null);
+  const scrollCueRef = useRef<HTMLDivElement>(null);
 
   const targetProgressRef = useRef(0);
   const smoothedTimeRef = useRef(0);
@@ -141,6 +143,10 @@ export function HeroSection() {
       }
       if (scrubFrameRef.current) {
         scrubFrameRef.current.textContent = `FRAME ${String(frame).padStart(3, "0")} / ${TOTAL_FRAMES}`;
+      }
+      if (scrollCueRef.current) {
+        const cueOpacity = Math.max(0, 1 - clamped * 7);
+        scrollCueRef.current.style.opacity = cueOpacity.toFixed(3);
       }
     };
 
@@ -318,6 +324,44 @@ export function HeroSection() {
     };
   }, [posterFallbackOnly]);
 
+  // Subtle fine-pointer ambient parallax strictly on layers behind RAWAT video subject
+  useEffect(() => {
+    if (prefersReducedMotion || !sectionRef.current || !ambientParallaxRef.current) {
+      return;
+    }
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+    if (!finePointer) return;
+
+    const section = sectionRef.current;
+    const layer = ambientParallaxRef.current;
+    let parallaxRaf: number | null = null;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      if (parallaxRaf !== null) cancelAnimationFrame(parallaxRaf);
+      parallaxRaf = requestAnimationFrame(() => {
+        layer.style.transform = `translate3d(${(-nx * 18).toFixed(2)}px, ${(-ny * 12).toFixed(2)}px, 0)`;
+      });
+    };
+
+    const handlePointerLeave = () => {
+      if (parallaxRaf !== null) cancelAnimationFrame(parallaxRaf);
+      layer.style.transform = "translate3d(0px, 0px, 0)";
+    };
+
+    section.addEventListener("pointermove", handlePointerMove, { passive: true });
+    section.addEventListener("pointerleave", handlePointerLeave);
+    return () => {
+      if (parallaxRaf !== null) cancelAnimationFrame(parallaxRaf);
+      section.removeEventListener("pointermove", handlePointerMove);
+      section.removeEventListener("pointerleave", handlePointerLeave);
+    };
+  }, [prefersReducedMotion]);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -335,8 +379,9 @@ export function HeroSection() {
     >
       {/* 1. LOOP AMBIENT HALFTONE + DUAL HUMAN/AI GLOW + BACKGROUND RAWAT */}
       <div
+        ref={ambientParallaxRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden transition-transform duration-700 ease-out will-change-transform"
       >
         {/* Human Crimson Glow (Left) */}
         <div
@@ -412,7 +457,7 @@ export function HeroSection() {
       </div>
 
       {/* 2. INTERACTIVE THREE.JS 3D SCULPTURE & GRID STRICTLY BEHIND THE VIDEO */}
-      <Hero3DCanvas />
+      <Hero3DCanvas scrubProgressRef={targetProgressRef} />
       <ArchitecturalGridOverlay className="z-[1] opacity-45" />
 
       {/* 3. SCROLL-CONTROLLED MONOCHROME VIDEO IN FRONT OF BACKGROUND ANIMATION (NO AUTOPLAY / NO LOOP) */}
@@ -506,15 +551,16 @@ export function HeroSection() {
                     <button
                       type="button"
                       onClick={() => scrollTo("contact")}
-                      className="hidden min-h-[42px] items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white/90 backdrop-blur-md transition-all duration-300 hover:border-[#FF2A2A] hover:text-[#FF2A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] sm:inline-flex"
+                      className="liquid-glass-pill-btn hidden min-h-[42px] items-center gap-2 rounded-full px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white/90 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] sm:inline-flex"
                     >
                       <span>{HERO_COPY.secondaryCta}</span>
                     </button>
                   </MagneticWrapper>
 
                   {!posterFallbackOnly && (
-                    <span className="inline-flex items-center rounded-full border border-white/15 bg-black/75 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/75 backdrop-blur-md sm:hidden">
-                      SCROLL TO SCRUB VIDEO ↓
+                    <span className="liquid-glass-card inline-flex items-center gap-2 rounded-full px-3 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/80 sm:hidden">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A]" />
+                      SCROLL TO SCRUB ↓
                     </span>
                   )}
                 </div>
@@ -539,31 +585,35 @@ export function HeroSection() {
 
           <div className="hidden md:block md:col-span-1 lg:col-span-4" />
 
-          {/* Right Concept Column: Glass AI Preview Card */}
+          {/* Right Concept Column: Liquid Glass AI Preview Card + Studio Coordinate */}
           <motion.div
             ref={floatingProjectRef}
             initial={{ opacity: 0, x: 24, y: 12 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
             transition={{ duration: 0.72, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden justify-end md:col-span-5 md:flex lg:col-span-3"
+            className="hidden flex-col items-end gap-3 md:col-span-5 md:flex lg:col-span-3"
           >
+            <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-white/40">
+              <span className="h-[1px] w-6 bg-white/25" />
+              <span>AI LAB // 02</span>
+            </div>
             <div className={prefersReducedMotion ? "" : "animate-float-gentle"}>
               <MagneticWrapper strength={0.14}>
                 <button
                   type="button"
                   onClick={() => scrollTo("projects")}
                   data-cursor-label="WORK"
-                  className="group w-[205px] rounded-[20px] border border-white/15 bg-[#0A0A0C]/85 p-2.5 text-left shadow-[0_24px_60px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#FF2A2A]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] lg:w-[238px]"
+                  className="liquid-glass-card group relative w-[205px] rounded-[22px] p-2.5 text-left transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] lg:w-[238px]"
                 >
-                  <div className="relative h-32 w-full overflow-hidden rounded-[14px] border border-white/10 bg-black">
+                  <div className="relative z-10 h-32 w-full overflow-hidden rounded-[15px] border border-white/15 bg-black">
                     <ProjectPreviewArt variant={flagshipProject.previewVariant} />
                   </div>
-                  <div className="flex items-center justify-between px-1.5 pt-2.5 pb-1">
+                  <div className="relative z-10 flex items-center justify-between px-1.5 pt-2.5 pb-1">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-white">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A] shadow-[0_0_8px_#FF2A2A]" />
                       RAWAT AI
                     </span>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/45">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/50">
                       /SYSTEM
                     </span>
                   </div>
@@ -641,14 +691,36 @@ export function HeroSection() {
 
           <div className="flex flex-wrap items-end justify-between gap-2.5 sm:justify-end sm:gap-3.5">
             {!posterFallbackOnly && (
-              <div className="flex flex-col gap-1.5 rounded-2xl border border-white/[0.12] bg-[#0A0A0C]/85 px-3.5 py-2 backdrop-blur-md">
-                <div className="flex items-center justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.16em] text-white/60">
-                  <span ref={scrubFrameRef}>FRAME 001 / {TOTAL_FRAMES}</span>
+              <div
+                ref={scrollCueRef}
+                aria-hidden="true"
+                className="liquid-glass-card hidden items-center gap-2.5 rounded-full px-3.5 py-2 transition-opacity duration-300 lg:inline-flex"
+              >
+                <span className="flex h-4 w-2 justify-center rounded-full border border-white/35 pt-0.5">
+                  <span
+                    className={`h-1 w-1 rounded-full bg-[#FF2A2A] ${
+                      prefersReducedMotion ? "" : "animate-scroll-bead"
+                    }`}
+                  />
+                </span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/75">
+                  SCROLL TO SCRUB
+                </span>
+              </div>
+            )}
+
+            {!posterFallbackOnly && (
+              <div className="liquid-glass-card relative flex flex-col gap-1.5 rounded-2xl px-3.5 py-2">
+                <div className="relative z-10 flex items-center justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.16em] text-white/65">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A] shadow-[0_0_6px_#FF2A2A]" />
+                    <span ref={scrubFrameRef}>FRAME 001 / {TOTAL_FRAMES}</span>
+                  </span>
                   <span ref={scrubPercentRef} className="tabular-nums text-[#FF2A2A]">
                     00%
                   </span>
                 </div>
-                <div className="h-[2px] w-24 overflow-hidden rounded-full bg-white/15 sm:w-40">
+                <div className="relative z-10 h-[2px] w-24 overflow-hidden rounded-full bg-white/15 sm:w-40">
                   <div
                     ref={scrubProgressBarRef}
                     style={{ transform: "scaleX(0)" }}
@@ -658,7 +730,7 @@ export function HeroSection() {
               </div>
             )}
 
-            {/* Glass Let's Talk Floating Card */}
+            {/* Liquid Glass Let's Talk Floating Card */}
             <motion.div
               ref={floatingProfileRef}
               initial={{ opacity: 0, y: 20 }}
@@ -670,9 +742,9 @@ export function HeroSection() {
                   type="button"
                   onClick={() => scrollTo("contact")}
                   data-cursor-label="TALK"
-                  className="group flex items-center gap-2.5 rounded-[20px] border border-white/[0.14] bg-[#0A0A0C]/90 p-2 text-left shadow-[0_24px_60px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#FF2A2A]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] sm:gap-3.5 sm:p-2.5"
+                  className="liquid-glass-card group relative flex items-center gap-2.5 rounded-[22px] p-2 text-left transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] sm:gap-3.5 sm:p-2.5"
                 >
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black sm:h-14 sm:w-14">
+                  <div className="relative z-10 h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-black sm:h-14 sm:w-14">
                     <Image
                       src="/media/rawat-portrait.jpg"
                       alt="RAWAT contact avatar"
@@ -682,12 +754,12 @@ export function HeroSection() {
                     />
                   </div>
 
-                  <div className="relative min-w-[100px] pr-1 sm:min-w-[126px]">
+                  <div className="relative z-10 min-w-[100px] pr-1 sm:min-w-[126px]">
                     <span
                       aria-hidden="true"
                       className="absolute right-0 top-0.5 h-2 w-2 rounded-full bg-[#FF2A2A] shadow-[0_0_8px_#FF2A2A]"
                     />
-                    <p className="font-mono text-[9px] lowercase tracking-[0.1em] text-white/45 sm:text-[10px]">
+                    <p className="font-mono text-[9px] lowercase tracking-[0.1em] text-white/50 sm:text-[10px]">
                       let&apos;s talk
                     </p>
                     <p className="mt-0.5 font-mono text-xs font-bold tracking-wider text-white sm:text-sm">
@@ -698,7 +770,7 @@ export function HeroSection() {
                     </p>
                   </div>
 
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-black transition-all duration-300 group-hover:bg-[#FF2A2A] group-hover:text-white sm:h-11 sm:w-11">
+                  <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-black transition-all duration-300 group-hover:bg-[#FF2A2A] group-hover:text-white sm:h-11 sm:w-11">
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </button>

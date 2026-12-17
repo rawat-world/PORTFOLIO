@@ -125,10 +125,19 @@ export function SocialSection() {
           tone="dark"
         />
 
-        <div
-          ref={gridRef}
-          className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
-        >
+        <div className="relative mt-10 sm:mt-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-10 bottom-0 h-56 w-56 rounded-full bg-[#FF2A2A]/[0.08] blur-[95px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-8 top-6 h-56 w-56 rounded-full bg-white/[0.06] blur-[90px]"
+          />
+          <div
+            ref={gridRef}
+            className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
+          >
           {cards.map((card) => {
             const Icon = card.icon;
             return (
@@ -142,12 +151,12 @@ export function SocialSection() {
                 <SpotlightCard
                   enableTilt
                   cursorLabel="OPEN"
-                  spotlightColor="rgba(255, 42, 42, 0.18)"
-                  className="flex h-full flex-col justify-between rounded-[20px] border border-white/[0.08] bg-black/80 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF2A2A]/60 hover:bg-white/[0.03] sm:p-6"
+                  spotlightColor="rgba(255, 42, 42, 0.2)"
+                  className="liquid-glass-card flex h-full flex-col justify-between rounded-[20px] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF2A2A]/60 sm:p-6"
                 >
                   <div className="relative z-10">
                     <div className="flex items-center justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/12 bg-[#0A0A0C] text-[#FF2A2A] transition-all duration-300 group-hover:scale-110 group-hover:border-[#FF2A2A] group-hover:bg-[#FF2A2A] group-hover:text-white">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.15] bg-white/[0.04] text-[#FF2A2A] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#FF2A2A] group-hover:bg-[#FF2A2A] group-hover:text-white">
                         <Icon className="h-5 w-5" />
                       </span>
 
@@ -165,13 +174,19 @@ export function SocialSection() {
                     </p>
                   </div>
 
-                  <div className="relative z-10 mt-6 border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 transition-colors group-hover:text-white">
-                    {card.external ? "OPEN EXTERNAL LINK" : "SEND DIRECT EMAIL"}
+                  <div className="relative z-10 mt-6 flex items-center justify-between border-t border-white/[0.08] pt-3">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 transition-colors group-hover:text-white">
+                      {card.external ? "OPEN EXTERNAL LINK" : "SEND DIRECT EMAIL"}
+                    </span>
+                    <span className="liquid-glass-pill-btn rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-white/75 group-hover:border-[#FF2A2A]/60 group-hover:text-[#FF2A2A]">
+                      {card.external ? "VISIT" : "MAIL"}
+                    </span>
                   </div>
                 </SpotlightCard>
               </a>
             );
           })}
+          </div>
         </div>
       </div>
     </section>

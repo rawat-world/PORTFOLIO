@@ -35,6 +35,12 @@ type SubmitOutcome =
   | { kind: "error"; message: string };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SUBJECT_PRESETS = [
+  "AI & Automation",
+  "Web Experience",
+  "Collaboration",
+  "Video & Media",
+] as const;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -193,12 +199,20 @@ export function ContactSection() {
           description="Have a project, collaboration idea, or something interesting to discuss? Let's connect."
         />
 
-        <div className="contact-grid-wrap mt-10 grid grid-cols-1 gap-6 sm:mt-14 lg:grid-cols-12 lg:gap-8">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+        <div className="contact-grid-wrap relative mt-10 grid grid-cols-1 gap-6 sm:mt-14 lg:grid-cols-12 lg:gap-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-10 bottom-10 h-60 w-60 rounded-full bg-[#FF2A2A]/[0.08] blur-[100px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 top-10 h-60 w-60 rounded-full bg-white/[0.05] blur-[95px]"
+          />
+          <div className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             <div className="contact-stagger-item sm:col-span-2 lg:col-span-1">
               <SpotlightCard
-                spotlightColor="rgba(255, 42, 42, 0.18)"
-                className="rounded-[20px] border border-white/[0.08] bg-[#0A0A0C] p-5 sm:p-6"
+                spotlightColor="rgba(255, 42, 42, 0.2)"
+                className="liquid-glass-card rounded-[20px] p-5 sm:p-6"
               >
                 <div className="relative z-10 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#FF2A2A]">
@@ -208,7 +222,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white/60 transition-colors hover:border-[#FF2A2A] hover:text-white"
+                    className="liquid-glass-pill-btn inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white/75 transition-all hover:border-[#FF2A2A] hover:text-white"
                   >
                     {copiedEmail ? (
                       <>
@@ -237,7 +251,7 @@ export function ContactSection() {
               href={SITE_CONFIG.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-stagger-item group flex items-center justify-between rounded-[20px] border border-white/[0.08] bg-[#0A0A0C] p-5 transition-all duration-300 hover:border-[#FF2A2A]/60 hover:bg-white/[0.03] sm:p-6"
+              className="contact-stagger-item liquid-glass-card group flex items-center justify-between rounded-[20px] p-5 transition-all duration-300 hover:border-[#FF2A2A]/60 sm:p-6"
             >
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
@@ -256,7 +270,7 @@ export function ContactSection() {
                 href={ch.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-stagger-item group flex items-center justify-between rounded-[20px] border border-white/[0.08] bg-[#0A0A0C] p-5 transition-all duration-300 hover:border-[#FF2A2A]/60 hover:bg-white/[0.03] sm:p-6"
+                className="contact-stagger-item liquid-glass-card group flex items-center justify-between rounded-[20px] p-5 transition-all duration-300 hover:border-[#FF2A2A]/60 sm:p-6"
               >
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
@@ -274,7 +288,7 @@ export function ContactSection() {
             ))}
           </div>
 
-          <div className="contact-stagger-item rounded-[24px] border border-white/[0.08] bg-[#0A0A0C] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] sm:p-8 lg:col-span-7">
+          <div className="contact-stagger-item liquid-glass-rack relative z-10 rounded-[24px] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] sm:p-8 lg:col-span-7">
             <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                 <div>
@@ -333,12 +347,41 @@ export function ContactSection() {
               </div>
 
               <div>
-                <label
-                  htmlFor="contact-subject"
-                  className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-white/45"
-                >
-                  SUBJECT
-                </label>
+                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <label
+                    htmlFor="contact-subject"
+                    className="block font-mono text-[11px] uppercase tracking-[0.2em] text-white/45"
+                  >
+                    SUBJECT
+                  </label>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/35">
+                    QUICK PRESETS
+                  </span>
+                </div>
+                <div className="mb-3 flex flex-wrap gap-2">
+                  {SUBJECT_PRESETS.map((preset) => {
+                    const isSelected = form.subject === preset;
+                    return (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => {
+                          setForm((prev) => ({ ...prev, subject: preset }));
+                          if (errors.subject) {
+                            setErrors((p) => ({ ...p, subject: undefined }));
+                          }
+                        }}
+                        className={`liquid-glass-pill-btn rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-all ${
+                          isSelected
+                            ? "border-[#FF2A2A] bg-[#FF2A2A]/20 text-white"
+                            : "text-white/65 hover:border-white/35 hover:text-white"
+                        }`}
+                      >
+                        {preset}
+                      </button>
+                    );
+                  })}
+                </div>
                 <input
                   id="contact-subject"
                   name="subject"

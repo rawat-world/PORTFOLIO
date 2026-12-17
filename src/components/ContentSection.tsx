@@ -86,10 +86,14 @@ export function ContentSection() {
           description="Beyond software architecture, I explore gaming media, visual editing, AI workflows, and technical storytelling across dedicated creative channels."
         />
 
-        <div className="content-topics-wrap">
+        <div className="content-topics-wrap relative">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-8 top-4 h-44 w-44 rounded-full bg-[#FF2A2A]/[0.09] blur-[85px]"
+          />
           <SpotlightCard
             spotlightColor="rgba(255, 42, 42, 0.16)"
-            className="mt-8 rounded-[24px] border border-white/[0.08] bg-[#0A0A0C] p-5 sm:mt-10 sm:p-6"
+            className="liquid-glass-rack relative z-10 mt-8 rounded-[24px] p-5 sm:mt-10 sm:p-6"
           >
             <div className="relative z-10 mb-4 flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#FF2A2A]">
               <Sparkles className="h-3.5 w-3.5" />
@@ -99,7 +103,7 @@ export function ContentSection() {
               {CREATIVE_INTERESTS.map((topic) => (
                 <span
                   key={topic}
-                  className="content-topic-chip inline-flex min-h-[38px] items-center rounded-full border border-white/[0.1] bg-black px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/75 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white sm:text-[11px] sm:tracking-[0.16em]"
+                  className="content-topic-chip liquid-glass-pill-btn inline-flex min-h-[38px] items-center rounded-full px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/80 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white sm:text-[11px] sm:tracking-[0.16em]"
                 >
                   {topic}
                 </span>
@@ -108,14 +112,23 @@ export function ContentSection() {
           </SpotlightCard>
         </div>
 
-        <div className="channels-grid mt-6 grid grid-cols-1 gap-5 sm:mt-8 sm:gap-6 lg:grid-cols-2">
+        <div className="relative mt-6 sm:mt-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/4 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.09] blur-[100px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-8 bottom-0 h-56 w-56 rounded-full bg-white/[0.06] blur-[95px]"
+          />
+          <div className="channels-grid relative z-10 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
           {YOUTUBE_CHANNELS.map((channel, idx) => (
             <div key={channel.id} className="channel-showcase-card h-full">
               <SpotlightCard
                 enableTilt
                 cursorLabel="WATCH"
-                spotlightColor="rgba(255, 42, 42, 0.18)"
-                className="h-full rounded-[24px] border border-white/[0.08] bg-[#0A0A0C] transition-all duration-300 hover:border-[#FF2A2A]/55 hover:bg-white/[0.02]"
+                spotlightColor="rgba(255, 42, 42, 0.2)"
+                className="liquid-glass-card h-full rounded-[24px] transition-all duration-300 hover:border-[#FF2A2A]/60"
               >
                 <div className="relative flex h-36 items-center justify-between gap-4 overflow-hidden border-b border-white/[0.08] bg-gradient-to-br from-[#FF2A2A]/25 via-[#0A0A0C] to-black px-5 sm:h-44 sm:px-8">
                   <div className="halftone-dots-red pointer-events-none absolute inset-0 opacity-45" />
@@ -176,7 +189,7 @@ export function ContentSection() {
                         href={channel.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-white px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-black transition-all duration-300 hover:bg-[#FF2A2A] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A]"
+                        className="liquid-glass-pill-btn inline-flex min-h-[42px] items-center gap-2 rounded-full px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A]"
                       >
                         <span>WATCH ON YOUTUBE</span>
                         <ArrowUpRight className="h-4 w-4" />
@@ -187,6 +200,7 @@ export function ContentSection() {
               </SpotlightCard>
             </div>
           ))}
+          </div>
         </div>
       </div>
     </section>

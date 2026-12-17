@@ -41,20 +41,34 @@ export function ProjectsSection() {
     return true;
   });
 
+  const activeProjectIndex = activeProject
+    ? filteredProjects.findIndex((item) => item.id === activeProject.id)
+    : -1;
+
+  const navigateProject = (direction: -1 | 1) => {
+    if (filteredProjects.length <= 1 || activeProjectIndex < 0) return;
+    const nextIdx =
+      (activeProjectIndex + direction + filteredProjects.length) %
+      filteredProjects.length;
+    setActiveProject(filteredProjects[nextIdx]);
+  };
+
   useEffect(() => {
     if (prefersReducedMotion || !bentoGridRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".project-bento-card",
-        { y: 36, opacity: 0, scale: 0.97 },
+        { y: 36, opacity: 0, scale: 0.97, clipPath: "inset(6% 0% 0% 0%)" },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.65,
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 0.72,
           stagger: 0.08,
           ease: "power3.out",
+          clearProps: "clipPath",
           scrollTrigger: {
             trigger: bentoGridRef.current,
             start: "top 84%",
@@ -158,8 +172,8 @@ export function ProjectsSection() {
                 <SpotlightCard
                   enableTilt
                   cursorLabel="INSPECT"
-                  spotlightColor="rgba(255, 42, 42, 0.2)"
-                  className="flex h-full flex-col justify-between rounded-[24px] border border-white/[0.08] bg-[#0A0A0C] transition-all duration-400 hover:border-[#FF2A2A]/60 hover:shadow-[0_24px_70px_rgba(0,0,0,0.8)]"
+                  spotlightColor="rgba(255, 42, 42, 0.22)"
+                  className="liquid-glass-card flex h-full flex-col justify-between rounded-[24px] transition-all duration-400 hover:border-[#FF2A2A]/60 hover:shadow-[0_24px_70px_rgba(0,0,0,0.8)]"
                 >
                   <div className="relative z-10">
                     <div
@@ -246,6 +260,10 @@ export function ProjectsSection() {
       <ProjectModal
         project={activeProject}
         onClose={() => setActiveProject(null)}
+        onPrev={() => navigateProject(-1)}
+        onNext={() => navigateProject(1)}
+        currentIndex={activeProjectIndex}
+        totalCount={filteredProjects.length}
       />
     </section>
   );

@@ -62,6 +62,15 @@ export function JourneySection() {
             },
           }
         );
+
+        ScrollTrigger.create({
+          trigger: item,
+          start: "top 60%",
+          end: "bottom 40%",
+          onToggle: (self) => {
+            item.dataset.active = self.isActive ? "true" : "false";
+          },
+        });
       });
     }, containerRef);
 
@@ -97,11 +106,14 @@ export function JourneySection() {
               />
 
               <SpotlightCard
-                spotlightColor="rgba(255, 42, 42, 0.16)"
-                className="rounded-[20px] border border-white/[0.08] bg-black/80 p-5 shadow-[0_16px_45px_rgba(0,0,0,0.5)]"
+                spotlightColor="rgba(255, 42, 42, 0.18)"
+                className="liquid-glass-card rounded-[20px] p-5"
               >
                 <div className="relative z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/75">
-                  <span>PROGRESSIVE PATH</span>
+                  <span className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF2A2A]" />
+                    PROGRESSIVE PATH
+                  </span>
                   <span className="font-bold text-[#FF2A2A]">07 STAGES</span>
                 </div>
                 <p className="relative z-10 mt-3 font-sans text-sm leading-relaxed text-white/50">
@@ -117,6 +129,14 @@ export function JourneySection() {
             ref={containerRef}
             className="relative pl-7 sm:pl-12 lg:col-span-7"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 top-1/4 h-72 w-72 rounded-full bg-[#FF2A2A]/[0.08] blur-[105px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-4 bottom-16 h-60 w-60 rounded-full bg-white/[0.05] blur-[95px]"
+            />
             <div
               aria-hidden="true"
               className="absolute bottom-2 left-2.5 top-2 w-[2px] bg-white/10 sm:left-4"
@@ -144,15 +164,15 @@ export function JourneySection() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[25px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#FF2A2A] bg-black transition-transform duration-300 group-hover:scale-125 group-hover:border-white sm:-left-[39px] sm:top-7"
+                    className="journey-node-dot absolute -left-[25px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#FF2A2A] bg-black transition-all duration-300 group-hover:scale-125 group-hover:border-white sm:-left-[39px] sm:top-7"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A]" />
                   </span>
 
                   <SpotlightCard
                     enableTilt
-                    spotlightColor="rgba(255, 42, 42, 0.16)"
-                    className="rounded-[20px] border border-white/[0.08] bg-black/80 p-5 shadow-[0_16px_45px_rgba(0,0,0,0.45)] transition-all duration-300 hover:border-[#FF2A2A]/55 hover:bg-white/[0.03] sm:p-7"
+                    spotlightColor="rgba(255, 42, 42, 0.18)"
+                    className="liquid-glass-card journey-stage-card rounded-[20px] p-5 transition-all duration-300 hover:border-[#FF2A2A]/55 sm:p-7"
                   >
                     <div className="relative z-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                       <div>
@@ -170,7 +190,7 @@ export function JourneySection() {
                         </h3>
                       </div>
 
-                      <span className="self-start rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/75 sm:self-center">
+                      <span className="self-start rounded-full border border-white/[0.14] bg-white/[0.04] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/75 backdrop-blur-md sm:self-center">
                         ONGOING PATH
                       </span>
                     </div>

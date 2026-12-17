@@ -82,14 +82,16 @@ export function AboutSection() {
 
       gsap.fromTo(
         ".about-interest-card",
-        { y: 32, opacity: 0, scale: 0.96 },
+        { y: 28, opacity: 0, scale: 0.96, clipPath: "inset(8% 0% 0% 0%)" },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.6,
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 0.72,
           stagger: 0.055,
           ease: "power3.out",
+          clearProps: "clipPath",
           scrollTrigger: {
             trigger: ".about-interests-grid",
             start: "top 84%",
@@ -130,7 +132,7 @@ export function AboutSection() {
           <div ref={portraitWrapRef} className="md:col-span-5">
             <div
               data-cursor-label="RAWAT"
-              className="group relative overflow-hidden rounded-[24px] border border-white/[0.12] bg-[#0A0A0C] p-2.5 transition-colors duration-500 hover:border-[#FF2A2A]/60 sm:p-3"
+              className="liquid-glass-rack group relative overflow-hidden rounded-[24px] p-2.5 transition-all duration-500 hover:border-[#FF2A2A]/60 sm:p-3"
             >
               <span className="pointer-events-none absolute left-3 top-3 z-20 h-2.5 w-2.5 border-l border-t border-[#FF2A2A]/80" />
               <span className="pointer-events-none absolute right-3 top-3 z-20 h-2.5 w-2.5 border-r border-t border-white/60" />
@@ -215,10 +217,10 @@ export function AboutSection() {
                 <SpotlightCard
                   key={pill.label}
                   enableTilt
-                  className={`rounded-[20px] border p-4 transition-colors ${
+                  className={`liquid-glass-card rounded-[20px] p-4 transition-all duration-300 ${
                     pill.accent
-                      ? "border-[#FF2A2A]/25 bg-[#FF2A2A]/[0.04] hover:border-[#FF2A2A]/60"
-                      : "border-white/[0.08] bg-white/[0.02] hover:border-white/25"
+                      ? "border-[#FF2A2A]/35 hover:border-[#FF2A2A]/70"
+                      : "hover:border-white/25"
                   }`}
                 >
                   <div className="relative z-10 flex items-center justify-between">
@@ -238,8 +240,18 @@ export function AboutSection() {
           </div>
         </div>
 
-        <div className="mt-16">
-          <div className="mb-6 flex items-center justify-between border-b border-white/[0.08] pb-3">
+        <div className="relative mt-16">
+          {/* Optical ambient orbs for Liquid Glass refraction behind focus cards */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-12 top-16 h-64 w-64 rounded-full bg-[#FF2A2A]/[0.09] blur-[100px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 bottom-2 h-60 w-60 rounded-full bg-white/[0.06] blur-[95px]"
+          />
+
+          <div className="relative z-10 mb-6 flex items-center justify-between border-b border-white/[0.08] pb-3">
             <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/45">
               CORE INTERESTS &amp; EXPLORATIONS
             </span>
@@ -248,7 +260,7 @@ export function AboutSection() {
             </span>
           </div>
 
-          <div className="about-interests-grid grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+          <div className="about-interests-grid relative z-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {ABOUT_CONTENT.interests.map((interest, idx) => {
               const Icon = ICON_MAP[interest.iconKey];
               return (
@@ -256,10 +268,10 @@ export function AboutSection() {
                   <SpotlightCard
                     enableTilt
                     cursorLabel="EXPLORE"
-                    className="h-full rounded-[20px] border border-white/[0.08] bg-[#0A0A0C]/90 p-5 transition-all duration-300 hover:border-[#FF2A2A]/45 hover:bg-white/[0.03] sm:p-6"
+                    className="liquid-glass-card h-full rounded-[20px] p-5 transition-all duration-300 hover:border-[#FF2A2A]/50 sm:p-6"
                   >
                     <div className="relative z-10 flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-black text-[#FF2A2A] transition-all duration-300 group-hover:scale-110 group-hover:border-[#FF2A2A] group-hover:bg-[#FF2A2A] group-hover:text-white">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.15] bg-white/[0.04] text-[#FF2A2A] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#FF2A2A] group-hover:bg-[#FF2A2A] group-hover:text-white">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40 group-hover:text-white">

@@ -10,13 +10,26 @@ import { GitHubVectorIcon } from "./SocialIcons";
 interface ProjectModalProps {
   project: ProjectItem | null;
   onClose: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
+  currentIndex?: number;
+  totalCount?: number;
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({
+  project,
+  onClose,
+  onPrev,
+  onNext,
+  currentIndex = 0,
+  totalCount = 0,
+}: ProjectModalProps) {
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft" && onPrev) onPrev();
+      if (e.key === "ArrowRight" && onNext) onNext();
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
@@ -24,7 +37,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, onPrev, onNext]);
 
   return (
     <AnimatePresence>
@@ -48,18 +61,48 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-[24px] border border-white/[0.14] bg-[#0A0A0C] shadow-[0_25px_90px_rgba(0,0,0,0.92)]"
+            className="liquid-glass-rack relative max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-[24px] shadow-[0_25px_90px_rgba(0,0,0,0.92)]"
           >
-            <div className="relative h-48 w-full border-b border-white/[0.08] sm:h-64">
+            <div className="relative h-48 w-full overflow-hidden border-b border-white/[0.08] sm:h-64">
               <ProjectPreviewArt variant={project.previewVariant} />
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close project details"
-                className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/85 text-white backdrop-blur-md transition-colors hover:border-[#FF2A2A] hover:bg-[#FF2A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] sm:right-4 sm:top-4"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              {totalCount > 1 && onPrev && onNext && (
+                <div className="absolute left-3 top-3 z-20 flex items-center gap-1.5 sm:left-4 sm:top-4">
+                  <button
+                    type="button"
+                    onClick={onPrev}
+                    aria-label="Previous project"
+                    className="liquid-glass-pill-btn flex h-9 items-center gap-1 rounded-full px-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white transition-all hover:border-[#FF2A2A] hover:text-[#FF2A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A]"
+                  >
+                    <span aria-hidden="true">←</span> PREV
+                  </button>
+                  <span className="rounded-full border border-white/[0.12] bg-black/75 px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-white/65 backdrop-blur-md">
+                    {String(currentIndex + 1).padStart(2, "0")} /{" "}
+                    {String(totalCount).padStart(2, "0")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onNext}
+                    aria-label="Next project"
+                    className="liquid-glass-pill-btn flex h-9 items-center gap-1 rounded-full px-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white transition-all hover:border-[#FF2A2A] hover:text-[#FF2A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A]"
+                  >
+                    NEXT <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              )}
+
+              <div className="absolute right-3 top-3 z-20 flex items-center gap-2 sm:right-4 sm:top-4">
+                <span className="hidden rounded-full border border-white/[0.12] bg-black/75 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-white/50 backdrop-blur-md sm:inline-block">
+                  [ ESC ]
+                </span>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close project details"
+                  className="liquid-glass-pill-btn flex h-10 w-10 items-center justify-center rounded-full text-white transition-all hover:border-[#FF2A2A] hover:bg-[#FF2A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             <div className="space-y-5 p-5 sm:space-y-6 sm:p-8">

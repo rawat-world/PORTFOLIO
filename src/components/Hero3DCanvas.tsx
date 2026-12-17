@@ -4,11 +4,15 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 
+interface Hero3DCanvasProps {
+  scrubProgressRef?: React.MutableRefObject<number>;
+}
+
 /**
  * Interactive 3D wireframe + red halftone particle sculpture built with Three.js.
- * Styled strictly in LOOP #000000 / #FFFFFF / #FF2A2A aesthetic.
+ * Syncs cleanly with scroll scrub progress and responds to cursor movement behind Hero video.
  */
-export function Hero3DCanvas() {
+export function Hero3DCanvas({ scrubProgressRef }: Hero3DCanvasProps) {
   const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -112,6 +116,7 @@ export function Hero3DCanvas() {
 
     let animId = 0;
     const clock = new THREE.Clock();
+    let smoothScrub = 0;
 
     const animate = () => {
       if (document.visibilityState === "hidden") {
@@ -120,16 +125,23 @@ export function Hero3DCanvas() {
       }
 
       const t = clock.getElapsedTime();
-      wireMesh.rotation.y = t * 0.12;
-      wireMesh.rotation.x = Math.sin(t * 0.25) * 0.14;
+      const targetScrub = scrubProgressRef?.current ?? 0;
+      smoothScrub += (targetScrub - smoothScrub) * 0.08;
 
-      pointsMesh.rotation.y = -t * 0.22;
-      pointsMesh.rotation.z = t * 0.09;
+      const scaleBoost = 1 + smoothScrub * 0.14;
+      group.scale.setScalar(scaleBoost);
 
-      ringMesh.rotation.z = t * 0.16;
+      wireMesh.rotation.y = t * 0.12 + smoothScrub * Math.PI * 0.9;
+      wireMesh.rotation.x = Math.sin(t * 0.25) * 0.14 + smoothScrub * 0.55;
 
-      group.rotation.y += (pointerX - group.rotation.y) * 0.04;
-      group.rotation.x += (-pointerY - group.rotation.x) * 0.04;
+      pointsMesh.rotation.y = -t * 0.22 - smoothScrub * Math.PI * 1.15;
+      pointsMesh.rotation.z = t * 0.09 + smoothScrub * 0.4;
+
+      ringMesh.rotation.z = t * 0.16 + smoothScrub * Math.PI * 0.6;
+      ringMesh.rotation.x = Math.PI / 2.6 + smoothScrub * 0.35;
+
+      group.rotation.y += (pointerX - group.rotation.y) * 0.045;
+      group.rotation.x += (-pointerY - group.rotation.x) * 0.045;
 
       renderer.render(scene, camera);
       animId = requestAnimationFrame(animate);
@@ -164,7 +176,7 @@ export function Hero3DCanvas() {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, scrubProgressRef]);
 
   if (prefersReducedMotion) return null;
 

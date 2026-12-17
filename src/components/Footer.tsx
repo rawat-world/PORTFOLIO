@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -13,10 +13,33 @@ gsap.registerPlugin(ScrollTrigger);
 
 const FOOTER_LETTERS = "HUMAN × RAWAT".split("");
 
+function formatIstClock() {
+  return new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date());
+}
+
 export function Footer() {
   const prefersReducedMotion = useReducedMotion();
   const footerRef = useRef<HTMLElement>(null);
   const giantWordRef = useRef<HTMLParagraphElement>(null);
+  const [istTime, setIstTime] = useState<string | null>(null);
+
+  useEffect(() => {
+    const initialTimer = window.setTimeout(() => {
+      setIstTime(`${formatIstClock()} IST`);
+    }, 0);
+    const interval = window.setInterval(() => {
+      setIstTime(`${formatIstClock()} IST`);
+    }, 15000);
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.clearInterval(interval);
+    };
+  }, []);
 
   useEffect(() => {
     if (
@@ -146,7 +169,7 @@ export function Footer() {
                 type="button"
                 onClick={scrollToTop}
                 aria-label="Back to top"
-                className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-black transition-all hover:bg-[#FF2A2A] hover:text-white"
+                className="liquid-glass-pill-btn inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white transition-all hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white"
               >
                 <span>BACK TO TOP</span>
                 <ArrowUp className="h-3.5 w-3.5" />
@@ -191,11 +214,15 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="relative mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-center sm:mt-8 sm:flex-row sm:text-left">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:text-[11px]">
+        <div className="liquid-glass-card relative mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl px-4 py-4 text-center sm:mt-8 sm:flex-row sm:px-6 sm:text-left">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45 sm:text-[11px]">
             ©2026 RAWAT — ALL-ROUND DEVELOPER &amp; DIGITAL CREATOR
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:text-[11px]">
+          <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/65 sm:text-[11px]">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF2A2A]" />
+            <span>RAWAT // {istTime ?? "UTC+5:30 IST"}</span>
+          </p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45 sm:text-[11px]">
             NEXT.JS • GSAP • LENIS • THREE.JS
           </p>
         </div>

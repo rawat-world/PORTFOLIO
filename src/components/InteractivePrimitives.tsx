@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import {
   motion,
   useAnimationFrame,
@@ -31,7 +31,8 @@ interface MagneticWrapperProps {
 
 /**
  * Subtle magnetic cursor-attraction wrapper for interactive controls.
- * Remains zero-overhead on touch screens (mobile/tablet) and reduced motion.
+ * Runs via direct DOM rAF transforms with zero React re-renders during movement,
+ * and falls back cleanly on touch screens (mobile/tablet) and reduced motion.
  */
 export function MagneticWrapper({
   children,
@@ -42,22 +43,40 @@ export function MagneticWrapper({
   const finePointer = useFinePointer();
   const enabled = finePointer && !prefersReducedMotion;
   const ref = useRef<HTMLDivElement>(null);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!enabled || e.pointerType !== "mouse" || !ref.current) {
       return;
     }
-    const rect = ref.current.getBoundingClientRect();
-    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
-    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
-    setOffset({ x: dx, y: dy });
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+
+    rafRef.current = requestAnimationFrame(() => {
+      if (!ref.current) return;
+      const rect = ref.current.getBoundingClientRect();
+      const dx = (clientX - (rect.left + rect.width / 2)) * strength;
+      const dy = (clientY - (rect.top + rect.height / 2)) * strength;
+      ref.current.style.transition = "transform 0.12s ease-out";
+      ref.current.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+    });
   };
 
   const handlePointerLeave = () => {
-    if (offset.x !== 0 || offset.y !== 0) {
-      setOffset({ x: 0, y: 0 });
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
     }
+    if (!ref.current) return;
+    ref.current.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+    ref.current.style.transform = "translate3d(0px, 0px, 0)";
   };
 
   return (
@@ -65,17 +84,6 @@ export function MagneticWrapper({
       ref={ref}
       onPointerMove={enabled ? handlePointerMove : undefined}
       onPointerLeave={enabled ? handlePointerLeave : undefined}
-      style={
-        enabled
-          ? {
-              transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-              transition:
-                offset.x === 0 && offset.y === 0
-                  ? "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)"
-                  : "transform 0.12s ease-out",
-            }
-          : undefined
-      }
       className={`inline-block ${enabled ? "will-change-transform" : "active:scale-[0.98] transition-transform duration-150"} ${className}`}
     >
       {children}
@@ -92,8 +100,8 @@ interface SpotlightCardProps {
 }
 
 /**
- * Pointer-tracked architectural surface with radial spotlight glow on desktop,
- * and zero heavy GPU layer retention + tactile press state on mobile & tablet touch devices.
+ * Pointer-tracked architectural Liquid Glass surface with direct rAF radial spotlight
+ * and micro-tilt on desktop (zero React re-renders per frame), plus crisp touch feedback.
  */
 export function SpotlightCard({
   children,
@@ -106,36 +114,57 @@ export function SpotlightCard({
   const finePointer = useFinePointer();
   const interactivePointer = finePointer && !prefersReducedMotion;
   const cardRef = useRef<HTMLDivElement>(null);
-  const [spot, setSpot] = useState({
-    x: 50,
-    y: 50,
-    rx: 0,
-    ry: 0,
-    active: false,
-  });
+  const glowRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!interactivePointer || e.pointerType !== "mouse" || !cardRef.current) {
       return;
     }
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const rx = enableTilt ? (0.5 - py) * 6 : 0;
-    const ry = enableTilt ? (px - 0.5) * 6 : 0;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
 
-    setSpot({
-      x: px * 100,
-      y: py * 100,
-      rx,
-      ry,
-      active: true,
+    rafRef.current = requestAnimationFrame(() => {
+      const card = cardRef.current;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+
+      if (enableTilt) {
+        const rx = (0.5 - py) * 5.5;
+        const ry = (px - 0.5) * 5.5;
+        card.style.transition = "transform 0.14s ease-out";
+        card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      }
+
+      if (glowRef.current) {
+        glowRef.current.style.opacity = "1";
+        glowRef.current.style.background = `radial-gradient(460px circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, ${spotlightColor}, transparent 65%)`;
+      }
     });
   };
 
   const handlePointerLeave = () => {
-    if (spot.active || spot.rx !== 0 || spot.ry !== 0) {
-      setSpot((prev) => ({ ...prev, rx: 0, ry: 0, active: false }));
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (enableTilt && cardRef.current) {
+      cardRef.current.style.transition =
+        "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)";
+      cardRef.current.style.transform =
+        "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+    }
+    if (glowRef.current) {
+      glowRef.current.style.opacity = "0";
     }
   };
 
@@ -145,16 +174,6 @@ export function SpotlightCard({
       data-cursor-label={interactivePointer ? cursorLabel : undefined}
       onPointerMove={interactivePointer ? handlePointerMove : undefined}
       onPointerLeave={interactivePointer ? handlePointerLeave : undefined}
-      style={
-        interactivePointer && enableTilt
-          ? {
-              transform: `perspective(1000px) rotateX(${spot.rx}deg) rotateY(${spot.ry}deg)`,
-              transition: spot.active
-                ? "transform 0.14s ease-out"
-                : "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
-            }
-          : undefined
-      }
       className={`group relative overflow-hidden ${
         interactivePointer
           ? "will-change-transform"
@@ -174,12 +193,10 @@ export function SpotlightCard({
       {/* Pointer-tracked radial glow rendered only on mouse devices */}
       {interactivePointer && (
         <div
+          ref={glowRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-          style={{
-            opacity: spot.active ? 1 : 0,
-            background: `radial-gradient(480px circle at ${spot.x}% ${spot.y}%, ${spotlightColor}, transparent 65%)`,
-          }}
+          style={{ opacity: 0 }}
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         />
       )}
       {children}
@@ -261,6 +278,7 @@ export function KineticMarquee({
 
   const baseSpeed = reverse ? 2.4 : -2.4;
   const xPercent = useTransform(baseX, (v) => `${(((v % 50) - 50) % 50)}%`);
+  const skewVelocity = useTransform(smoothVelocity, [-1800, 1800], [3.2, -3.2]);
 
   useAnimationFrame((_, delta) => {
     if (prefersReducedMotion) return;
@@ -272,17 +290,19 @@ export function KineticMarquee({
   });
 
   return (
-      <div
-        aria-hidden="true"
-        className="relative w-full overflow-hidden border-y border-white/[0.06] bg-[#050505] py-4 select-none sm:py-5"
-      >
-        <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-16 bg-gradient-to-r from-[#050505] to-transparent sm:w-28" />
-        <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-16 bg-gradient-to-l from-[#050505] to-transparent sm:w-28" />
+    <div
+      aria-hidden="true"
+      className="relative w-full overflow-hidden border-y border-white/[0.06] bg-[#050505] py-4 select-none sm:py-5"
+    >
+      <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-16 bg-gradient-to-r from-[#050505] to-transparent sm:w-28" />
+      <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-16 bg-gradient-to-l from-[#050505] to-transparent sm:w-28" />
 
-        <motion.div
-          style={prefersReducedMotion ? undefined : { x: xPercent }}
-          className="flex w-max items-center gap-8 whitespace-nowrap will-change-transform sm:gap-12"
-        >
+      <motion.div
+        style={
+          prefersReducedMotion ? undefined : { x: xPercent, skewX: skewVelocity }
+        }
+        className="flex w-max items-center gap-8 whitespace-nowrap will-change-transform sm:gap-12"
+      >
           {[...items, ...items, ...items, ...items].map((label, idx) => (
             <span
               key={`${label}-${idx}`}

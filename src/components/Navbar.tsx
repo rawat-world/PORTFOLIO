@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { NAV_ITEMS, SITE_CONFIG, YOUTUBE_CHANNELS } from "@/data/portfolio";
@@ -20,6 +20,18 @@ export function Navbar() {
   const [activeId, setActiveId] = useState<string>("home");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const scrollPctRef = useRef<HTMLSpanElement>(null);
+  const { scrollYProgress } = useScroll();
+
+  useEffect(() => {
+    const unsubscribe = scrollYProgress.on("change", (latest) => {
+      if (scrollPctRef.current) {
+        const pct = Math.min(100, Math.max(0, Math.round(latest * 100)));
+        scrollPctRef.current.textContent = `${String(pct).padStart(2, "0")}%`;
+      }
+    });
+    return () => unsubscribe();
+  }, [scrollYProgress]);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) =>
@@ -140,15 +152,23 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: Frosted Glass Capsule CTA + Mobile/Tablet Drawer Button */}
+          {/* Right: Live Scroll Readout + Frosted Glass Capsule CTA + Mobile/Tablet Drawer Button */}
           <div className="relative z-10 flex items-center gap-2">
+            <span
+              ref={scrollPctRef}
+              aria-hidden="true"
+              className="hidden items-center rounded-full border border-white/[0.1] bg-black/50 px-2.5 py-1 font-mono text-[10px] tabular-nums tracking-[0.14em] text-white/55 md:inline-flex"
+            >
+              00%
+            </span>
+
             <a
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection("contact");
               }}
-              className="hidden min-h-[34px] items-center gap-1.5 rounded-full border-t border-l border-white/40 border-r border-b border-white/[0.08] bg-gradient-to-br from-white/[0.18] via-white/[0.06] to-white/[0.12] px-4 py-1.5 font-sans text-[11px] font-semibold lowercase tracking-[0.04em] text-white/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_4px_14px_rgba(0,0,0,0.35)] backdrop-blur-md transition-all duration-300 hover:border-t-white/75 hover:from-white/[0.28] hover:to-white/[0.18] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] sm:inline-flex"
+              className="liquid-glass-pill-btn hidden min-h-[34px] items-center gap-1.5 rounded-full px-4 py-1.5 font-sans text-[11px] font-semibold lowercase tracking-[0.04em] text-white/95 transition-all duration-300 hover:border-[#FF2A2A] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] sm:inline-flex"
             >
               <span>let&apos;s talk</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#FF2A2A]" />
@@ -161,7 +181,7 @@ export function Navbar() {
                 drawerOpen ? "Close navigation drawer" : "Open full navigation menu"
               }
               aria-expanded={drawerOpen}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.07] text-white transition-colors hover:border-[#FF2A2A] hover:bg-[#FF2A2A]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] lg:h-9 lg:w-9"
+              className="liquid-glass-pill-btn flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:border-[#FF2A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A2A] lg:h-9 lg:w-9"
             >
               {drawerOpen ? (
                 <X className="h-4 w-4" />
@@ -223,7 +243,7 @@ export function Navbar() {
                       href={SITE_CONFIG.instagram.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/80 hover:border-[#FF2A2A] hover:text-white"
+                      className="liquid-glass-pill-btn rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85 hover:border-[#FF2A2A] hover:text-white"
                     >
                       Instagram {SITE_CONFIG.instagram.handle}
                     </a>
@@ -233,7 +253,7 @@ export function Navbar() {
                         href={ch.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/80 hover:border-[#FF2A2A] hover:text-white"
+                        className="liquid-glass-pill-btn rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85 hover:border-[#FF2A2A] hover:text-white"
                       >
                         {ch.name}
                       </a>
